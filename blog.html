@@ -51,7 +51,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .eyebrow::before,.eyebrow::after{content:'';display:inline-block;width:28px;height:1px;background:var(--terra)}
     .ph h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4rem);color:var(--cream);font-weight:600}
     .ph p{color:#a09080;margin-top:1rem;max-width:500px;margin-inline:auto;line-height:1.75;font-size:.95rem}
-    .filters{display:flex;justify-content:center;gap:.5rem;padding:2.5rem 2rem 1.5rem;flex-wrap:wrap}
+
+    /* Search bar */
+    .search-wrap{max-width:600px;margin:2.5rem auto 0;padding:0 1.5rem}
+    .search-wrap input{width:100%;padding:.85rem 1.2rem .85rem 2.9rem;border:1.5px solid rgba(15,11,7,.15);border-radius:999px;font-family:'Outfit',sans-serif;font-size:.92rem;color:var(--deep);outline:none;transition:border-color .2s,box-shadow .2s;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%237a6d5e' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E") no-repeat 1.05rem center}
+    .search-wrap input:focus{border-color:var(--terra);box-shadow:0 0 0 3px rgba(193,89,60,.12)}
+    .search-wrap input::placeholder{color:var(--muted)}
+    .result-info{font-size:.82rem;color:var(--muted);margin-bottom:1.2rem}
+    .no-results{display:none;text-align:center;padding:3rem 1rem;color:var(--muted);font-size:.95rem;line-height:1.7}
+    .no-results strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--deep);margin-bottom:.4rem}
+
+    .filters{display:flex;justify-content:center;gap:.5rem;padding:1.5rem 2rem 1.5rem;flex-wrap:wrap}
     .fb{padding:.45rem 1.2rem;border:1.5px solid rgba(15,11,7,.15);background:transparent;color:var(--muted);font-size:.8rem;cursor:pointer;font-family:'Outfit',sans-serif;border-radius:999px;transition:all .2s;letter-spacing:.3px}
     .fb:hover,.fb.active{background:var(--terra);color:#fff;border-color:var(--terra)}
     .feat-wrap{max-width:1200px;margin:2rem auto;padding:0 4rem}
@@ -110,6 +120,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     footer ul a:hover{color:var(--gold)}
     .fb-brand p{margin-top:.8rem;line-height:1.7;font-size:.82rem}
     .fbot{background:#030201;color:#3a342c;padding:1rem 4rem;font-size:.77rem;display:flex;justify-content:space-between;align-items:center}
+    @media(max-width:1100px){
+      .g3{grid-template-columns:repeat(2,1fr)}
+    }
     @media(max-width:900px){
       nav{padding:0 1.5rem}
       .ph{padding:6rem 1.5rem 2.5rem}
@@ -147,6 +160,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p>100+ authentic stories from the road — WanderLust's hand-picked collection of the world's most unforgettable journeys.</p>
 </header>
 
+<div class="search-wrap" role="search">
+  <input type="search" id="searchInput" placeholder="Search stories, destinations, visas…" aria-label="Search travel stories" autocomplete="off"/>
+</div>
+
 <div class="filters" role="navigation" aria-label="Filter posts by category">
   <button class="fb active" onclick="filterCat(this,'all')">All Posts</button>
   <button class="fb" onclick="filterCat(this,'europe')">Europe</button>
@@ -156,6 +173,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <button class="fb" onclick="filterCat(this,'americas')">Americas</button>
   <button class="fb" onclick="filterCat(this,'oceania')">Oceania</button>
   <button class="fb" onclick="filterCat(this,'tips')">Travel Tips</button>
+  <button class="fb" onclick="filterCat(this,'visa')">Visa Guide</button>
+  <button class="fb" onclick="filterCat(this,'business')">Business</button>
 </div>
 
 <div class="feat-wrap">
@@ -178,6 +197,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main>
 <div class="posts-section">
   <h2 class="sec-label">All 100+ Travel Stories</h2>
+  <p class="result-info" id="resultInfo" aria-live="polite"></p>
+  <div class="g3" id="postsGrid">
+
+<!-- ⬇️ PASTE ALL YOUR <article class="pcard"> CARDS HERE ⬇️ -->
  <article class="pcard" data-cat="business" itemscope itemtype="https://schema.org/BlogPosting">
   <a href="blog/destination-marketing-through-travel-blog-content.html">
     <div class="pcard-img">
@@ -3886,14 +3909,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </a>
     </article>
 
+  <!-- ⬆️ END OF CARDS ⬆️ -->
 
+  </div><!-- /#postsGrid -->
 
-
-
-
-
+  <div class="no-results" id="noResults">
+    <strong>No stories found</strong>
+    Try a different word, or clear the search and category filter.
   </div>
-</div>
+</div><!-- /.posts-section -->
 
 <div class="with-sidebar">
   <div>
@@ -3962,13 +3986,51 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="fbot"><span>© 2026 WanderLust Blog. All rights reserved.</span><span>Made with ❤️ somewhere in the world</span></div>
 
 <script>
-function filterCat(btn, cat) {
-  document.querySelectorAll('.fb').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('#postsGrid .pcard').forEach(card => {
-    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#postsGrid .pcard'));
+  var input = document.getElementById('searchInput');
+  var info = document.getElementById('resultInfo');
+  var noRes = document.getElementById('noResults');
+  var activeCat = 'all';
+
+  // Cache searchable text once per card (title, summary, badge, date)
+  cards.forEach(function (c) { c._text = c.textContent.toLowerCase().replace(/\s+/g, ' '); });
+
+  function applyFilters() {
+    var q = input.value.trim().toLowerCase();
+    var words = q ? q.split(' ') : [];
+    var shown = 0;
+    cards.forEach(function (c) {
+      var catOk = activeCat === 'all' || c.dataset.cat === activeCat;
+      var textOk = words.every(function (w) { return c._text.indexOf(w) !== -1; });
+      var show = catOk && textOk;
+      c.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    noRes.style.display = shown === 0 ? 'block' : 'none';
+    info.textContent = (q || activeCat !== 'all')
+      ? shown + ' ' + (shown === 1 ? 'story' : 'stories') + ' found'
+      : '';
+  }
+
+  window.filterCat = function (btn, cat) {
+    document.querySelectorAll('.fb').forEach(function (b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    activeCat = cat;
+    applyFilters();
+  };
+
+  input.addEventListener('input', applyFilters);
+
+  // Clicking a sidebar tag runs it as a search
+  document.querySelectorAll('.tpill').forEach(function (t) {
+    t.addEventListener('click', function () {
+      input.value = t.textContent;
+      applyFilters();
+      document.getElementById('postsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   });
-}
+})();
 </script>
 </body>
 </html>
