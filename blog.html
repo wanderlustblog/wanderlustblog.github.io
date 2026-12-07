@@ -120,18 +120,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     footer ul a:hover{color:var(--gold)}
     .fb-brand p{margin-top:.8rem;line-height:1.7;font-size:.82rem}
     .fbot{background:#030201;color:#3a342c;padding:1rem 4rem;font-size:.77rem;display:flex;justify-content:space-between;align-items:center}
-    @media(max-width:1100px){
+    {
       .g3{grid-template-columns:repeat(2,1fr)}
     }
-    @media(max-width:900px){
-      nav{padding:0 1.5rem}
-      .ph{padding:6rem 1.5rem 2.5rem}
-      .feat-wrap{padding:0 1.5rem}.feat-big{grid-template-columns:1fr}.feat-big-img{min-height:220px}
-      .posts-section,.list-section{padding:0 1.5rem}
-      .g3{grid-template-columns:1fr}
-      .with-sidebar{grid-template-columns:1fr;padding:0 1.5rem 3rem}
-      footer{grid-template-columns:1fr 1fr;padding:2rem 1.5rem}
-      .fbot{flex-direction:column;gap:.5rem;padding:1rem 1.5rem;text-align:center}
+    /* Hamburger button (hidden on desktop) */
+.menu-btn{display:none;background:none;border:none;cursor:pointer;width:42px;height:42px;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.menu-btn span{display:block;width:24px;height:2px;background:var(--deep);border-radius:2px;transition:transform .3s,opacity .3s}
+.menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+nav ul a{white-space:nowrap}
+    
+   nav{padding:0 1.2rem}
+.menu-btn{display:flex}
+nav ul{position:absolute;top:70px;left:0;width:100%;background:rgba(250,247,242,.99);flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.2rem 1rem;border-bottom:1px solid rgba(193,89,60,.15);box-shadow:0 12px 24px rgba(15,11,7,.1);max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .3s,opacity .25s,visibility .25s}
+nav ul.open{max-height:400px;opacity:1;visibility:visible}
+nav ul li{border-bottom:1px solid rgba(15,11,7,.07)}
+nav ul li:last-child{border-bottom:none}
+nav ul a{display:block;padding:.9rem .5rem;font-size:.95rem}
+nav ul a.active{border-radius:2px}
+      
     }
   </style>
 </head>
@@ -145,7 +153,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a href="index.html" class="nav-logo" aria-label="WanderLust Blog Home">
     <img src="logo.svg" alt="WanderLust Blog" style="height:38px;width:auto"/>
   </a>
-  <ul>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul id="navMenu">
     <li><a href="index.html">Home</a></li>
     <li><a href="blog.html" class="active">Blog</a></li>
     <li><a href="visa.html">Visa Guide</a></li>
@@ -3987,6 +3998,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script>
 (function () {
+    var menuBtn = document.getElementById('menuBtn');
+  var navMenu = document.getElementById('navMenu');
+  function closeMenu() {
+    menuBtn.classList.remove('open');
+    navMenu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+  menuBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = navMenu.classList.toggle('open');
+    menuBtn.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  document.addEventListener('click', function (e) {
+    if (!navMenu.contains(e.target)) closeMenu();
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 900) closeMenu();
+  });
   var cards = Array.prototype.slice.call(document.querySelectorAll('#postsGrid .pcard'));
   var input = document.getElementById('searchInput');
   var info = document.getElementById('resultInfo');
