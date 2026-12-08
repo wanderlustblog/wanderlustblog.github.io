@@ -49,9 +49,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .logo-text{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--terra)}
     .logo-text em{color:var(--gold);font-style:italic}
     nav ul{list-style:none;display:flex;gap:0.2rem;align-items:center}
-    nav ul a{text-decoration:none;color:var(--deep);font-size:0.88rem;font-weight:500;padding:0.4rem 0.9rem;border-radius:2px;transition:all .2s;letter-spacing:.2px}
+    nav ul a{text-decoration:none;color:var(--deep);font-size:0.88rem;font-weight:500;padding:0.4rem 0.9rem;border-radius:2px;transition:all .2s;letter-spacing:.2px;white-space:nowrap}
     nav ul a:hover{color:var(--terra)}
     nav ul a.active{background:var(--terra);color:#fff}
+    /* HAMBURGER (hidden on desktop) */
+    .menu-btn{display:none;background:none;border:none;cursor:pointer;width:42px;height:42px;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+    .menu-btn span{display:block;width:24px;height:2px;background:var(--deep);border-radius:2px;transition:transform .3s,opacity .3s}
+    .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .menu-btn.open span:nth-child(2){opacity:0}
+    .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
     /* HERO */
     .hero{min-height:100vh;display:grid;grid-template-columns:55% 45%;padding-top:70px}
     .hero-left{display:flex;flex-direction:column;justify-content:center;padding:5rem 4rem 5rem 6rem;animation:fadeUp .9s ease both}
@@ -128,7 +134,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .nl-stat strong{display:block;font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold)}
     .nl-stat span{font-size:.75rem;color:#6a5f52}
     .nl-form{display:flex;margin-bottom:.8rem}
-    .nl-form input{flex:1;padding:.85rem 1.2rem;background:rgba(255,255,255,.08);border:1px solid rgba(212,168,83,.3);color:#fff;font-size:.9rem;outline:none;font-family:'Outfit',sans-serif}
+    .nl-form input{flex:1;min-width:0;padding:.85rem 1.2rem;background:rgba(255,255,255,.08);border:1px solid rgba(212,168,83,.3);color:#fff;font-size:.9rem;outline:none;font-family:'Outfit',sans-serif}
     .nl-form input::placeholder{color:#5a5048}
     .nl-form button{padding:.85rem 1.5rem;background:var(--terra);color:#fff;border:none;cursor:pointer;font-size:.88rem;font-weight:500;font-family:'Outfit',sans-serif;transition:background .2s}
     .nl-form button:hover{background:#a84530}
@@ -154,21 +160,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .tstars{color:var(--gold);letter-spacing:2px;margin-bottom:1rem;font-size:.9rem}
     .tcard p{color:#e8ddd0;line-height:1.75;font-size:.88rem;margin-bottom:1.2rem}
     .tcard strong{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold)}
-    @media(max-width:900px){
-      .testi{padding:4rem 1.5rem}.testi-grid{grid-template-columns:1fr;gap:1.5rem}
-    }
     @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
-    @media(max-width:900px){
-      nav{padding:0 1.5rem}
-      .hero{grid-template-columns:1fr}.hero-right{height:300px}.hero-left{padding:3rem 1.5rem}
-      .feat{padding:0 1.5rem}.feat-grid{grid-template-columns:1fr}.feat-img{min-height:240px}
-      .pgrid{padding:0 1.5rem 3rem}.g3{grid-template-columns:1fr}
-      .dest{padding:0 1.5rem 3rem}.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto}
-      .dtile:nth-child(1){grid-column:span 2;grid-row:span 1;height:220px}
-      .nl{grid-template-columns:1fr;padding:3rem 1.5rem;gap:2rem}
-      footer{grid-template-columns:1fr 1fr;padding:2rem 1.5rem}
-      .fbot{flex-direction:column;gap:.5rem;padding:1rem 1.5rem;text-align:center}
-    }
     /* VISA PAGE */
     .vhero{position:relative;min-height:60vh;display:flex;align-items:center;padding-top:70px;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--deep) 0%,#2a1f14 100%)}
     .vhero-in{position:relative;z-index:2;padding:5rem 4rem;max-width:760px}
@@ -189,7 +181,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .vcard h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin-bottom:.6rem;font-weight:600}
     .vcard p{color:var(--muted);line-height:1.7;font-size:.88rem;margin-bottom:.9rem}
     .vcard .vtag{display:inline-block;font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--terra);background:var(--sand);padding:.3rem .7rem;border-radius:2px;font-weight:600}
-    .vtable{width:100%;border-collapse:collapse;margin-bottom:4rem;font-size:.9rem}
+    .vtable-wrap{overflow-x:auto;margin-bottom:4rem;-webkit-overflow-scrolling:touch}
+    .vtable{width:100%;min-width:480px;border-collapse:collapse;font-size:.9rem}
     .vtable th{text-align:left;background:var(--deep);color:var(--gold);padding:.9rem 1.2rem;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
     .vtable td{padding:.9rem 1.2rem;border-bottom:1px solid var(--sand);color:var(--deep)}
     .vtable tr:nth-child(even) td{background:var(--sand)}
@@ -210,7 +203,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .ccard:hover{box-shadow:0 4px 18px rgba(15,11,7,.08);transform:translateY(-2px)}
     .ccard span{font-weight:500;font-size:.9rem;color:var(--deep)}
     .ccard.hidden{display:none}
-    .cbadge{font-size:.62rem;letter-spacing:.5px;text-transform:uppercase;font-weight:600;padding:.28rem .55rem;border-radius:2px;white-space:nowrap}
+    .cbadge{font-size:.62rem;letter-spacing:.5px;text-transform:uppercase;font-weight:600;padding:.28rem .55rem;border-radius:2px;white-space:nowrap;font-style:normal}
     .cbadge.free{background:#e4f2ea;color:#2f7a52}
     .cbadge.evisa{background:#e8eef8;color:#3a5fa8}
     .cbadge.arrival{background:#fdf1de;color:#b8791f}
@@ -229,14 +222,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .gcard-body h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;line-height:1.3;margin:.6rem 0 .6rem;font-weight:600;color:var(--deep)}
     .gcard-body p{color:var(--muted);font-size:.85rem;line-height:1.6;margin-bottom:1rem}
     .gread{font-size:.82rem;font-weight:600;color:var(--terra)}
+
+    /* ===== RESPONSIVE ===== */
     @media(max-width:1100px) and (min-width:901px){
       .cgrid{grid-template-columns:repeat(3,1fr)}
       .gguides{grid-template-columns:repeat(2,1fr)}
-    }
-    @media(max-width:1100px) and (min-width:901px){
       .vgrid{grid-template-columns:repeat(2,1fr)}
     }
     @media(max-width:900px){
+      /* mobile navbar */
+      nav{padding:0 1.2rem}
+      .menu-btn{display:flex}
+      nav ul{position:absolute;top:70px;left:0;width:100%;background:rgba(250,247,242,.99);flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.2rem 1rem;border-bottom:1px solid rgba(193,89,60,.15);box-shadow:0 12px 24px rgba(15,11,7,.1);max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .3s,opacity .25s,visibility .25s}
+      nav ul.open{max-height:400px;opacity:1;visibility:visible}
+      nav ul li{border-bottom:1px solid rgba(15,11,7,.07)}
+      nav ul li:last-child{border-bottom:none}
+      nav ul a{display:block;padding:.9rem .5rem;font-size:.95rem}
+
+      .hero{grid-template-columns:1fr}.hero-right{height:300px}.hero-left{padding:3rem 1.5rem}
+      .feat{padding:0 1.5rem}.feat-grid{grid-template-columns:1fr}.feat-img{min-height:240px}
+      .pgrid{padding:0 1.5rem 3rem}.g3{grid-template-columns:1fr}
+      .dest{padding:0 1.5rem 3rem}.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+      .dtile:nth-child(1){grid-column:span 2;grid-row:span 1;height:220px}
+      .nl{grid-template-columns:1fr;padding:3rem 1.5rem;gap:2rem}
+      footer{grid-template-columns:1fr 1fr;padding:2rem 1.5rem}
+      .fbot{flex-direction:column;gap:.5rem;padding:1rem 1.5rem;text-align:center}
+      .testi{padding:4rem 1.5rem}.testi-grid{grid-template-columns:1fr;gap:1.5rem}
+
       .vhero-in{padding:3rem 1.5rem}
       .vwrap{padding:3rem 1.5rem}
       .vgrid{grid-template-columns:1fr}
@@ -245,6 +257,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .cfilter-wrap{padding:1rem 1.5rem 3rem}
       .cgrid{grid-template-columns:1fr 1fr}
       .gguides{grid-template-columns:1fr}
+    }
+    @media(max-width:520px){
+      .cgrid{grid-template-columns:1fr}
+      .nl-form{flex-direction:column;gap:.6rem}
+      .nl-form button{width:100%}
+      .nl-stats{gap:1.2rem}
+      footer{grid-template-columns:1fr}
     }
   </style>
 </head>
@@ -263,7 +282,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </svg>
     <span class="logo-text">Wander<em>Lust</em></span>
   </a>
-  <ul>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul id="navMenu">
     <li><a href="index.html">Home</a></li>
     <li><a href="blog.html">Blog</a></li>
     <li><a href="visa.html" class="active">Visa Guide</a></li>
@@ -331,16 +353,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2>Typical Processing Times</h2>
   </div>
 
-  <table class="vtable">
-    <thead><tr><th>Visa Type</th><th>Typical Processing Time</th><th>Common Requirement</th></tr></thead>
-    <tbody>
-      <tr><td>Visa-on-Arrival</td><td>Same day</td><td>Passport + return ticket</td></tr>
-      <tr><td>E-Visa</td><td>3–7 business days</td><td>Online application + photo</td></tr>
-      <tr><td>Standard Tourist Visa</td><td>1–3 weeks</td><td>Application + bank statement</td></tr>
-      <tr><td>Digital Nomad Visa</td><td>4–8 weeks</td><td>Proof of income + insurance</td></tr>
-      <tr><td>Schengen Visa</td><td>15–45 days</td><td>Itinerary + travel insurance</td></tr>
-    </tbody>
-  </table>
+  <div class="vtable-wrap">
+    <table class="vtable">
+      <thead><tr><th>Visa Type</th><th>Typical Processing Time</th><th>Common Requirement</th></tr></thead>
+      <tbody>
+        <tr><td>Visa-on-Arrival</td><td>Same day</td><td>Passport + return ticket</td></tr>
+        <tr><td>E-Visa</td><td>3–7 business days</td><td>Online application + photo</td></tr>
+        <tr><td>Standard Tourist Visa</td><td>1–3 weeks</td><td>Application + bank statement</td></tr>
+        <tr><td>Digital Nomad Visa</td><td>4–8 weeks</td><td>Proof of income + insurance</td></tr>
+        <tr><td>Schengen Visa</td><td>15–45 days</td><td>Itinerary + travel insurance</td></tr>
+      </tbody>
+    </table>
+  </div>
 
   <div class="vnote">
     <h4>Always double-check official sources</h4>
@@ -574,6 +598,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="fbot"><span>© 2026 WanderLust Blog. All rights reserved.</span><span>Crafted for travelers, one story at a time</span></div>
 <script>
 (function(){
+  /* Mobile menu */
+  var menuBtn = document.getElementById('menuBtn');
+  var navMenu = document.getElementById('navMenu');
+  function closeMenu(){
+    menuBtn.classList.remove('open');
+    navMenu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+  }
+  menuBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = navMenu.classList.toggle('open');
+    menuBtn.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  document.addEventListener('click', function(e){
+    if(!navMenu.contains(e.target)) closeMenu();
+  });
+  window.addEventListener('resize', function(){
+    if(window.innerWidth > 900) closeMenu();
+  });
+
+  /* Country filter */
   var search = document.getElementById('countrySearch');
   var tags = document.querySelectorAll('.cftag');
   var cards = document.querySelectorAll('.ccard');
