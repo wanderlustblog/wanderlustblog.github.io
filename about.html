@@ -11,15 +11,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta charset="UTF-8"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>About WanderLust Blog — Our Story, Team &amp; Travel Philosophy</title>
-  <meta name="description" content="Meet the WanderLust Blog team — Maya Chen, Luca Ferretti &amp; Priya Nair. Learn our travel philosophy and the story behind 120+ countries, 340+ stories, and 85K readers worldwide."/>
-  <meta name="keywords" content="about WanderLust Blog, travel blog team, Maya Chen travel writer, Luca Ferretti photographer, travel philosophy, slow travel"/>
-  <meta name="author" content="WanderLust Blog"/>
+  <title>About WanderLust Blog — Our Story &amp; Travel Philosophy</title>
+  <meta name="description" content="Meet Varun Lalwani, the writer behind WanderLust Blog. Learn our travel philosophy and the story behind 120+ countries, 340+ stories, and 85K readers worldwide."/>
+  <meta name="keywords" content="about WanderLust Blog, Varun Lalwani, travel blog, travel philosophy, slow travel"/>
+  <meta name="author" content="Varun Lalwani"/>
   <meta name="robots" content="index, follow"/>
   <link rel="canonical" href="https://wanderlustblog.github.io/about.html"/>
   <meta property="og:type" content="website"/>
-  <meta property="og:title" content="About WanderLust Blog — Our Story &amp; Team"/>
-  <meta property="og:description" content="Meet the people behind WanderLust Blog. 120+ countries. 340+ stories. 85K readers. Real travel. Real stories."/>
+  <meta property="og:title" content="About WanderLust Blog — Our Story"/>
+  <meta property="og:description" content="Meet the person behind WanderLust Blog. 120+ countries. 340+ stories. 85K readers. Real travel. Real stories."/>
   <meta property="og:url" content="https://wanderlustblog.github.io/about.html"/>
   <meta property="og:image" content="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1200&q=80"/>
   <meta property="og:site_name" content="WanderLust Blog"/>
@@ -27,7 +27,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="twitter:site" content="@WanderLustBlog"/>
   <meta name="twitter:title" content="About WanderLust Blog"/>
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1200&q=80"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"About WanderLust Blog","url":"https://wanderlustblog.github.io/about.html","description":"The story behind WanderLust Blog — authentic travel stories from Maya Chen, Luca Ferretti and Priya Nair.","mainEntity":{"@type":"Organization","name":"WanderLust Blog","url":"https://wanderlustblog.github.io","foundingDate":"2021","founders":[{"@type":"Person","name":"Maya Chen"},{"@type":"Person","name":"Luca Ferretti"}]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"About WanderLust Blog","url":"https://wanderlustblog.github.io/about.html","description":"The story behind WanderLust Blog — authentic travel stories from Varun Lalwani.","mainEntity":{"@type":"Organization","name":"WanderLust Blog","url":"https://wanderlustblog.github.io","foundingDate":"2021","founder":{"@type":"Person","name":"Varun Lalwani"}}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <style>
@@ -40,9 +40,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .logo-text{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--terra)}
     .logo-text em{color:var(--gold);font-style:italic}
     nav ul{list-style:none;display:flex;gap:.2rem;align-items:center}
-    nav ul a{text-decoration:none;color:var(--deep);font-size:.88rem;font-weight:500;padding:.4rem .9rem;border-radius:2px;transition:all .2s}
+    nav ul a{text-decoration:none;color:var(--deep);font-size:.88rem;font-weight:500;padding:.4rem .9rem;border-radius:2px;transition:all .2s;white-space:nowrap}
     nav ul a:hover{color:var(--terra)}
     nav ul a.active{background:var(--terra);color:#fff}
+    /* HAMBURGER (hidden on desktop) */
+    .menu-btn{display:none;background:none;border:none;cursor:pointer;width:42px;height:42px;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+    .menu-btn span{display:block;width:24px;height:2px;background:var(--deep);border-radius:2px;transition:transform .3s,opacity .3s}
+    .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .menu-btn.open span:nth-child(2){opacity:0}
+    .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
     /* HERO */
     .hero{display:grid;grid-template-columns:1fr 1fr;min-height:88vh;padding-top:70px;background:var(--deep)}
     .hero-left{display:flex;flex-direction:column;justify-content:center;padding:5rem 4rem 5rem 6rem;color:var(--cream);animation:fadeUp .9s ease both}
@@ -56,7 +62,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .hero-right::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--deep) 0%,transparent 35%)}
     /* STORY */
     .story{max-width:1100px;margin:7rem auto;padding:0 4rem;display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;align-items:center}
-    .story-img img{width:100%;border-radius:3px;box-shadow:8px 8px 0 var(--gold)}
+    .story-img img{width:100%;border-radius:3px;box-shadow:8px 8px 0 var(--gold);display:block}
     .story-text .eyebrow{margin-bottom:1rem}
     h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:600;line-height:1.2;margin-bottom:1.2rem}
     .story-text p{color:var(--muted);line-height:1.85;margin-bottom:1rem;font-size:.95rem}
@@ -72,17 +78,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .sec{text-align:center;margin-bottom:3rem}
     .sec .eyebrow{justify-content:center;margin-bottom:.8rem}
     .sec h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:600}
-    .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+    .tgrid{display:grid;grid-template-columns:minmax(0,380px);justify-content:center;gap:2rem}
     .tcard{background:#fff;border-radius:3px;overflow:hidden;box-shadow:0 2px 16px rgba(15,11,7,.08);text-align:center;padding-bottom:1.5rem}
-    .tcard img{width:100%;height:280px;object-fit:cover}
+    .tavatar{height:280px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--terra),#8f3f29);color:#fff;font-family:'Cormorant Garamond',serif;font-size:6rem;font-weight:600}
     .tcard h3{font-family:'Cormorant Garamond',serif;font-size:1.25rem;margin:1rem 1rem .3rem;font-weight:600}
     .tcard .role{font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--terra)}
     .tcard p{font-size:.84rem;color:var(--muted);line-height:1.65;padding:.8rem 1.2rem 0}
+    .tcard p.role{padding:0}
     .tsocials{display:flex;justify-content:center;gap:.7rem;margin-top:1rem}
     .tsocials a{width:32px;height:32px;border:1.5px solid rgba(15,11,7,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.82rem;color:var(--muted);text-decoration:none;transition:all .2s}
     .tsocials a:hover{background:var(--terra);color:#fff;border-color:var(--terra)}
     /* VALUES */
     .values{background:var(--sand);padding:6rem 4rem}
+    .values-head{text-align:center;max-width:1100px;margin:0 auto}
+    .values-head .eyebrow{justify-content:center;margin-bottom:.8rem}
+    .values-head h2{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:600}
     .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:1100px;margin:3rem auto 0}
     .vcard{padding:2rem}
     .vicon{font-size:1.8rem;margin-bottom:1rem}
@@ -105,16 +115,42 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .fb-brand p{margin-top:.8rem;line-height:1.7;font-size:.82rem}
     .fbot{background:#030201;color:#3a342c;padding:1rem 4rem;font-size:.77rem;display:flex;justify-content:space-between;align-items:center}
     @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:1100px) and (min-width:901px){
+      .story{gap:3rem}
+    }
     @media(max-width:900px){
-      nav{padding:0 1.5rem}
-      .hero{grid-template-columns:1fr}.hero-right{height:280px}.hero-left{padding:3rem 1.5rem}
+      /* mobile navbar */
+      nav{padding:0 1.2rem}
+      .menu-btn{display:flex}
+      nav ul{position:absolute;top:70px;left:0;width:100%;background:rgba(250,247,242,.99);flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.2rem 1rem;border-bottom:1px solid rgba(193,89,60,.15);box-shadow:0 12px 24px rgba(15,11,7,.1);max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .3s,opacity .25s,visibility .25s}
+      nav ul.open{max-height:400px;opacity:1;visibility:visible}
+      nav ul li{border-bottom:1px solid rgba(15,11,7,.07)}
+      nav ul li:last-child{border-bottom:none}
+      nav ul a{display:block;padding:.9rem .5rem;font-size:.95rem}
+
+      .hero{grid-template-columns:1fr;min-height:auto}
+      .hero-right{height:280px}
+      .hero-right::after{background:linear-gradient(to bottom,var(--deep) 0%,transparent 35%)}
+      .hero-left{padding:3rem 1.5rem}
       .story{grid-template-columns:1fr;padding:0 1.5rem;margin:3rem auto;gap:2rem}
       .stats{grid-template-columns:1fr 1fr;padding:2rem}
       .stat{border-right:none;border-bottom:1px solid rgba(255,255,255,.15)}
-      .team{padding:3rem 1.5rem}.tgrid{grid-template-columns:1fr}
-      .values{padding:3rem 1.5rem}.vgrid{grid-template-columns:1fr}
+      .team{padding:3rem 1.5rem}
+      .tgrid{grid-template-columns:1fr}
+      .values{padding:3rem 1.5rem}
+      .vgrid{grid-template-columns:1fr}
+      .cta{padding:4rem 1.5rem}
       footer{grid-template-columns:1fr 1fr;padding:2rem 1.5rem}
       .fbot{flex-direction:column;gap:.5rem;padding:1rem 1.5rem;text-align:center}
+    }
+    @media(max-width:520px){
+      .stats{grid-template-columns:1fr 1fr;padding:1.5rem 1rem}
+      .stat strong{font-size:2.4rem}
+      .btn{display:block;margin:0 auto .8rem;max-width:280px}
+      .btn-p{margin-right:auto}
+      footer{grid-template-columns:1fr}
     }
   </style>
 </head>
@@ -134,7 +170,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </svg>
     <span class="logo-text">Wander<em>Lust</em></span>
   </a>
-  <ul>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul id="navMenu">
     <li><a href="index.html">Home</a></li>
     <li><a href="blog.html">Blog</a></li>
     <li><a href="visa.html">Visa Guide</a></li>
@@ -147,23 +186,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="hero-left">
     <p class="eyebrow">Our story</p>
     <h1>We Travel So You<br><em>Can Dream</em></h1>
-    <p>WanderLust Blog was born from a one-way ticket and an insatiable need to see what lies beyond the horizon. Three years, six continents, and 120 countries later — we're still going. And we still feel wonder.</p>
+    <p>WanderLust Blog was born from a one-way ticket and an insatiable need to see what lies beyond the horizon. Years on the road, across continents and countries — and still, we feel wonder.</p>
   </div>
   <div class="hero-right">
-    <img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=900&q=80" alt="WanderLust Blog founders on the road" loading="eager"/>
+    <img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=900&q=80" alt="WanderLust Blog on the road" loading="eager"/>
   </div>
 </section>
 
-<section style="max-width:1100px;margin:7rem auto;padding:0 4rem;display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;align-items:center">
-  <div>
-    <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=600&q=80" alt="WanderLust Blog team backpacking" loading="lazy" style="width:100%;border-radius:3px;box-shadow:8px 8px 0 var(--gold)"/>
+<section class="story" aria-label="How WanderLust Blog began">
+  <div class="story-img">
+    <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=600&q=80" alt="Backpacking with WanderLust Blog" loading="lazy"/>
   </div>
-  <div>
+  <div class="story-text">
     <p class="eyebrow">How it began</p>
     <h2>A Backpack, a Camera, and a Promise</h2>
-    <p>In 2021, <strong>Maya and Luca</strong> quit their London office jobs, bought two backpacks, and booked a one-way flight to Lisbon. The plan: travel until the money ran out.</p>
-    <p>The money never quite ran out. Instead, they found a global community hungry for <strong>honest travel stories</strong> — not filtered, picture-perfect content, but the real ones. The missed buses. The unexpected kindnesses. The meals that changed everything.</p>
-    <p><strong>WanderLust Blog</strong> became their way of sharing those stories — and inviting others to write their own chapters.</p>
+    <p>In 2021, <strong>Varun Lalwani</strong> packed a backpack and booked a one-way flight. The plan: travel until the money ran out.</p>
+    <p>The money never quite ran out. Instead, a global community appeared, hungry for <strong>honest travel stories</strong> — not filtered, picture-perfect content, but the real ones. The missed buses. The unexpected kindnesses. The meals that changed everything.</p>
+    <p><strong>WanderLust Blog</strong> became the way to share those stories — and to invite others to write their own chapters.</p>
   </div>
 </section>
 
@@ -174,37 +213,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="stat"><strong>4 yrs</strong><span>On the Road</span></div>
 </div>
 
-<section class="team" aria-label="WanderLust Blog team">
-  <div class="sec"><p class="eyebrow">The Wanderers</p><h2>Meet the WanderLust Team</h2></div>
+<section class="team" aria-label="Meet the writer">
+  <div class="sec"><p class="eyebrow">The Wanderer</p><h2>Meet the Writer</h2></div>
   <div class="tgrid">
     <div class="tcard" itemscope itemtype="https://schema.org/Person">
-      <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=500&q=80" alt="Maya Chen - WanderLust Blog writer" loading="lazy" itemprop="image"/>
-      <h3 itemprop="name">Maya Chen</h3>
-      <p class="role">Co-Founder · Lead Writer</p>
-      <p>Maya writes about the emotional landscape of travel — the loneliness, the wonder, and the way a place can break you open and put you back together differently.</p>
-      <div class="tsocials"><a href="mailto:wander.lustblog@outlook.com" aria-label="Email Maya">✉</a><a href="https://x.com/wanderlust_trl" target="_blank" rel="noopener" aria-label="Follow Maya on Twitter">𝕏</a><a href="https://www.instagram.com/wanderluststories.co/" target="_blank" rel="noopener" aria-label="Follow Maya on Instagram">📷</a></div>
-    </div>
-    <div class="tcard" itemscope itemtype="https://schema.org/Person">
-      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" alt="Luca Ferretti - WanderLust Blog photographer" loading="lazy" itemprop="image"/>
-      <h3 itemprop="name">Luca Ferretti</h3>
-      <p class="role">Co-Founder · Photographer</p>
-      <p>Luca is obsessed with light — golden hour in Tuscany, pre-dawn in Rajasthan, starfields over the Sahara. He believes every place deserves a perfect photograph.</p>
-      <div class="tsocials"><a href="mailto:wander.lustblog@outlook.com" aria-label="Email Luca">✉</a><a href="https://x.com/wanderlust_trl" target="_blank" rel="noopener" aria-label="Follow Luca on Twitter">𝕏</a><a href="https://www.instagram.com/wanderluststories.co/" target="_blank" rel="noopener" aria-label="Follow Luca on Instagram">📷</a></div>
-    </div>
-    <div class="tcard" itemscope itemtype="https://schema.org/Person">
-      <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&q=80" alt="Priya Nair - WanderLust Blog food writer" loading="lazy" itemprop="image"/>
-      <h3 itemprop="name">Priya Nair</h3>
-      <p class="role">Food &amp; Culture Writer</p>
-      <p>Priya believes every culture's soul lives in its food. She has eaten her way through 40 countries — from Oaxacan mole to Yemeni saltah — and is counting.</p>
-      <div class="tsocials"><a href="mailto:wander.lustblog@outlook.com" aria-label="Email Priya">✉</a><a href="https://x.com/wanderlust_trl" target="_blank" rel="noopener" aria-label="Follow Priya on Twitter">𝕏</a><a href="https://www.instagram.com/wanderluststories.co/" target="_blank" rel="noopener" aria-label="Follow Priya on Instagram">📷</a></div>
+      <div class="tavatar" role="img" aria-label="Varun Lalwani">V</div>
+      <h3 itemprop="name">Varun Lalwani</h3>
+      <p class="role">Founder · Writer</p>
+      <p>Varun writes WanderLust Blog's travel stories and guides — honest, practical and based on real trips, from visa paperwork to hidden corners nobody puts on a postcard.</p>
+      <div class="tsocials"><a href="mailto:wander.lustblog@outlook.com" aria-label="Email Varun">✉</a><a href="https://x.com/wanderlust_trl" target="_blank" rel="noopener" aria-label="Follow on Twitter">𝕏</a><a href="https://www.instagram.com/wanderluststories.co/" target="_blank" rel="noopener" aria-label="Follow on Instagram">📷</a></div>
     </div>
   </div>
 </section>
 
 <section class="values" aria-label="WanderLust Blog travel philosophy">
-  <div style="text-align:center;max-width:1100px;margin:0 auto">
-    <p class="eyebrow" style="justify-content:center;margin-bottom:.8rem">What we believe</p>
-    <h2 style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:600">Our Travel Philosophy</h2>
+  <div class="values-head">
+    <p class="eyebrow">What we believe</p>
+    <h2>Our Travel Philosophy</h2>
   </div>
   <div class="vgrid">
     <div class="vcard"><div class="vicon">🌱</div><h3>Slow &amp; Sustainable</h3><p>We believe in staying longer, spending locally, and leaving places better than we found them. No checkbox tourism. No bucket lists. Just presence.</p></div>
@@ -233,5 +258,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div><h4>Follow Along</h4><ul><li><a href="https://www.instagram.com/wanderluststories.co/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/@wanderlust_travelblog" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://x.com/wanderlust_trl" target="_blank" rel="noopener">Twitter / X</a></li><li><a href="https://www.facebook.com/profile.php?id=61593307527985" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.pinterest.com/wanderlustblogtravel/" target="_blank" rel="noopener">Pinterest</a></li><li><a href="https://www.linkedin.com/company/wandertravellust" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.tumblr.com/wanderlustblogtravel" target="_blank" rel="noopener">Tumblr</a></li><li><a href="https://mastodon.social/@wanderbloglust" target="_blank" rel="noopener">Mastodon</a></li><li><a href="https://bsky.app/profile/wander-lustblog.bsky.social" target="_blank" rel="noopener">Bluesky</a></li></ul></div>
 </footer>
 <div class="fbot"><span>© 2026 WanderLust Blog. All rights reserved.</span><span>Crafted for travelers, one story at a time</span></div>
+
+<script>
+(function(){
+  var menuBtn = document.getElementById('menuBtn');
+  var navMenu = document.getElementById('navMenu');
+  function closeMenu(){
+    menuBtn.classList.remove('open');
+    navMenu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+  }
+  menuBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = navMenu.classList.toggle('open');
+    menuBtn.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  document.addEventListener('click', function(e){
+    if(!navMenu.contains(e.target)) closeMenu();
+  });
+  window.addEventListener('resize', function(){
+    if(window.innerWidth > 900) closeMenu();
+  });
+})();
+</script>
 </body>
 </html>
