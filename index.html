@@ -14,7 +14,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <title>WanderLust Blog — Authentic Travel Stories &amp; Guides From Around the World</title>
   <meta name="description" content="WanderLust is a travel blog sharing authentic stories, hidden gems, and in-depth guides from 120+ countries. Real journeys. Real people. Real adventures."/>
   <meta name="keywords" content="travel blog, travel stories, travel guides, backpacking, adventure travel, hidden gems, wanderlust"/>
-  <meta name="author" content="WanderLust Blog — Maya Chen &amp; Luca Ferretti"/>
+  <meta name="author" content="Varun Lalwani"/>
   <meta name="robots" content="index, follow, max-image-preview:large"/>
   <meta name="theme-color" content="#c1593c"/>
   <link rel="canonical" href="https://wanderlustblog.github.io/"/>
@@ -48,15 +48,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .nav-logo svg{width:36px;height:36px;flex-shrink:0}
     .logo-text{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--terra);line-height:1}
     .logo-text em{color:var(--gold);font-style:italic}
-    .nav-logo{align-items:center}
     .logo-stack{display:flex;flex-direction:column;line-height:1}
     .logo-tag{font-family:'Outfit',sans-serif;font-size:.65rem;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:.2rem}
     nav ul{list-style:none;display:flex;gap:0.2rem;align-items:center}
-    nav ul a{text-decoration:none;color:var(--deep);font-size:0.88rem;font-weight:500;padding:0.4rem 0.9rem;border-radius:2px;transition:all .2s;letter-spacing:.2px}
+    nav ul a{text-decoration:none;color:var(--deep);font-size:0.88rem;font-weight:500;padding:0.4rem 0.9rem;border-radius:2px;transition:all .2s;letter-spacing:.2px;white-space:nowrap}
     nav ul a:hover{color:var(--terra)}
     nav ul a.active{background:var(--terra);color:#fff}
-    .nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:38px;height:38px;background:none;border:none;cursor:pointer;padding:0}
-    .nav-toggle span{display:block;width:100%;height:2px;background:var(--deep);border-radius:2px;transition:transform .25s,opacity .25s}
+    .nav-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;background:none;border:none;cursor:pointer;padding:0}
+    .nav-toggle span{display:block;width:24px;height:2px;background:var(--deep);border-radius:2px;transition:transform .3s,opacity .3s}
     .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
     .nav-toggle.open span:nth-child(2){opacity:0}
     .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
@@ -74,15 +73,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .btn-p:hover{background:#a84530;transform:translateY(-2px);box-shadow:0 8px 24px rgba(193,89,60,.3)}
     .btn-s{background:transparent;color:var(--terra);border:1.5px solid var(--terra)}
     .btn-s:hover{background:var(--terra);color:#fff}
-    .hero-right{position:relative;overflow:hidden}
-    .hero-right img,.hero-right video{width:100%;height:100%;object-fit:cover}
+    /* image fallback behind the video, so the area is never blank if the video file is missing */
+    .hero-right{position:relative;overflow:hidden;background:#2a1f14 url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&q=80') center/cover no-repeat}
+    .hero-right img,.hero-right video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
     .hero-right::before{content:'';position:absolute;left:0;top:0;bottom:0;width:60px;background:linear-gradient(to right,var(--cream),transparent);z-index:2}
     .hero-float{position:absolute;bottom:2.5rem;left:2rem;z-index:3;background:var(--deep);color:var(--cream);padding:1.2rem 1.8rem;box-shadow:6px 6px 0 var(--gold)}
     .hero-float strong{display:block;font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold);line-height:1}
     .hero-float span{font-size:.78rem;color:#a09080}
     /* TICKER */
     .ticker{background:var(--terra);color:#fff;padding:.7rem 0;overflow:hidden}
-    .ticker-inner{display:flex;gap:4rem;white-space:nowrap;animation:tick 32s linear infinite;font-size:.75rem;letter-spacing:2px;text-transform:uppercase}
+    .ticker-inner{display:flex;gap:4rem;white-space:nowrap;animation:tick 32s linear infinite;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;width:max-content}
     .ti::before{content:'✦  '}
     @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
     /* SECTION */
@@ -100,7 +100,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .feat-body h2{font-family:'Cormorant Garamond',serif;font-size:2rem;line-height:1.2;margin-bottom:.8rem;font-weight:600}
     .feat-body .meta{font-size:.78rem;color:#7a6d5e;margin-bottom:1rem}
     .feat-body p{color:#a09080;line-height:1.75;font-size:.9rem;margin-bottom:1.5rem}
-    .btn-g{display:inline-block;padding:.7rem 1.8rem;background:var(--gold);color:var(--deep);font-size:.86rem;font-weight:600;text-decoration:none;border-radius:2px;transition:all .2s}
+    .btn-g{display:inline-block;padding:.7rem 1.8rem;background:var(--gold);color:var(--deep);font-size:.86rem;font-weight:600;text-decoration:none;border-radius:2px;transition:all .2s;align-self:flex-start}
     .btn-g:hover{background:#c09040}
     /* POSTS GRID */
     .pgrid{max-width:1200px;margin:0 auto;padding:0 4rem 4rem}
@@ -118,7 +118,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .pmeta{display:flex;gap:.8rem;font-size:.74rem;color:var(--muted);align-items:center}
     .dot{width:3px;height:3px;background:var(--muted);border-radius:50%;flex-shrink:0}
     /* DESTINATIONS */
-    .dest{position:relative;padding:5rem 4rem;overflow:hidden;background:url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600&q=80') center/cover no-repeat}
+    .dest{position:relative;padding:5rem 4rem;overflow:hidden;background:#2a1f14 url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600&q=80') center/cover no-repeat}
     .dest-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
     .dest::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,11,7,.32),rgba(15,11,7,.5));z-index:1}
     .dest-in{position:relative;z-index:2;max-width:1200px;margin:0 auto}
@@ -144,10 +144,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .nl-stat strong{display:block;font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold)}
     .nl-stat span{font-size:.75rem;color:#6a5f52}
     .nl-form{display:flex;margin-bottom:.8rem}
-    .nl-form input{flex:1;padding:.85rem 1.2rem;background:rgba(255,255,255,.08);border:1px solid rgba(212,168,83,.3);color:#fff;font-size:.9rem;outline:none;font-family:'Outfit',sans-serif}
+    .nl-form input{flex:1;min-width:0;padding:.85rem 1.2rem;background:rgba(255,255,255,.08);border:1px solid rgba(212,168,83,.3);color:#fff;font-size:.9rem;outline:none;font-family:'Outfit',sans-serif}
     .nl-form input::placeholder{color:#5a5048}
     .nl-form button{padding:.85rem 1.5rem;background:var(--terra);color:#fff;border:none;cursor:pointer;font-size:.88rem;font-weight:500;font-family:'Outfit',sans-serif;transition:background .2s}
     .nl-form button:hover{background:#a84530}
+    .nl-form button:disabled{opacity:.7;cursor:default}
+    .nl-msg{font-size:.82rem;min-height:1.2rem;margin-bottom:.6rem;color:#a09080}
+    .nl-msg.ok{color:#6fcf97}
+    .nl-msg.err{color:#ff8a80}
     /* FOOTER */
     footer{background:#060402;color:#5a5048;padding:3.5rem 4rem;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;font-size:.84rem}
     footer h4{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
@@ -157,7 +161,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .fb p{margin-top:.8rem;line-height:1.7;font-size:.82rem}
     .fbot{background:#030201;color:#3a342c;padding:1rem 4rem;font-size:.77rem;display:flex;justify-content:space-between;align-items:center}
     /* VISA HOME SECTION */
-    .vhome{position:relative;padding:6rem 4rem;color:#fff;overflow:hidden}
+    .vhome{position:relative;padding:6rem 4rem;color:#fff;overflow:hidden;background:#2a1f14 url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600&q=80') center/cover no-repeat}
     .vhome-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
     .vhome::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(15,11,7,.65),rgba(15,11,7,.8));z-index:1}
     .vhome-in{position:relative;z-index:2;max-width:640px;margin:0 auto;text-align:center}
@@ -166,7 +170,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .vhome-in h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:600;margin-bottom:1rem}
     .vhome-in p{color:#e8ddd0;line-height:1.8;font-size:.95rem;margin-bottom:2rem}
     /* TESTIMONIALS */
-    .testi{position:relative;padding:6rem 4rem;color:#fff;overflow:hidden}
+    .testi{position:relative;padding:6rem 4rem;color:#fff;overflow:hidden;background:#2a1f14 url('https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1600&q=80') center/cover no-repeat}
     .testi-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
     .testi::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(15,11,7,.72),rgba(15,11,7,.8));z-index:1}
     .testi-head,.testi-grid{position:relative;z-index:2}
@@ -180,23 +184,37 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .tcard p{color:#e8ddd0;line-height:1.75;font-size:.88rem;margin-bottom:1.2rem}
     .tcard strong{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold)}
     @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+    @media(prefers-reduced-motion:reduce){.ticker-inner{animation:none}.hero-left{animation:none}}
 
-    /* ===== MOBILE OPTIMIZATION ===== */
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:1100px) and (min-width:901px){
+      .hero-left{padding:4rem 2.5rem 4rem 3.5rem}
+      .nl{padding:5rem 3rem;gap:3rem}
+      .g3{gap:1.2rem}
+      .testi-grid{gap:1.5rem}
+    }
     @media(max-width:900px){
+      /* mobile navbar: hamburger */
       nav{padding:0 1.2rem;height:60px}
       .nav-logo svg{width:30px;height:30px}
-      .logo-text{font-size:1.15rem}
+      .logo-text{font-size:1.2rem}
       .logo-tag{font-size:.58rem;letter-spacing:2px}
-      nav ul{gap:0}
-      nav ul a{padding:.4rem .55rem;font-size:.78rem}
-      .hero{grid-template-columns:1fr;min-height:auto}
-      .hero-left{padding:2.5rem 1.5rem 2rem;order:2}
+      .nav-toggle{display:flex}
+      nav ul{position:fixed;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(250,247,242,.99);border-bottom:1px solid rgba(193,89,60,.15);box-shadow:0 12px 24px rgba(15,11,7,.1);max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .3s ease,opacity .25s,visibility .25s;z-index:998}
+      nav ul.open{max-height:400px;opacity:1;visibility:visible}
+      nav ul li{border-bottom:1px solid rgba(15,11,7,.07)}
+      nav ul li:last-child{border-bottom:none}
+      nav ul a{display:block;padding:.95rem 1.4rem;font-size:.95rem;border-radius:0}
+      nav ul a.active{background:transparent;color:var(--terra)}
+
+      .hero{grid-template-columns:1fr;min-height:auto;padding-top:60px}
+      .hero-left{padding:2.5rem 1.5rem 2.5rem;order:2}
       .hero-right{height:280px;order:1}
       .hero-right::before{width:30px}
       .hero-float{left:1rem;bottom:1.2rem;padding:.9rem 1.3rem}
       .hero-float strong{font-size:1.7rem}
       h1{font-size:clamp(2.2rem,9vw,3rem)}
-      .hero-left p{font-size:.92rem;margin-bottom:2rem}
+      .hero-left p{font-size:.92rem;margin-bottom:2rem;max-width:100%}
       .btn{padding:.75rem 1.6rem;font-size:.82rem}
       .ticker{padding:.55rem 0}
       .feat{padding:0 1.2rem}
@@ -209,11 +227,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .sec{padding:3rem 1.2rem 2rem}
       .sec h2{font-size:1.8rem}
       .dest{padding:3.5rem 1.2rem}
-      .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:.6rem}
-      .dtile{height:170px}
-      .dtile:nth-child(1){grid-column:span 2;grid-row:span 1;height:220px}
+      .mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:170px;gap:.6rem}
+      .dtile:nth-child(1){grid-column:span 2;grid-row:span 1}
       .dtile:nth-child(4){grid-column:span 1}
-      .dtile:nth-child(7){grid-column:span 1}
+      .dtile:nth-child(7){grid-column:span 2}
       .dover h3{font-size:1.25rem}
       .vhome{padding:3.5rem 1.2rem}
       .vhome-in h2{font-size:1.9rem}
@@ -228,29 +245,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .fbot{flex-direction:column;gap:.5rem;padding:1rem 1.2rem;text-align:center}
     }
     @media(max-width:640px){
-      nav{position:fixed}
-      .nav-toggle{display:flex}
-      nav ul{position:fixed;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--cream);border-bottom:1px solid rgba(193,89,60,.15);box-shadow:0 12px 24px rgba(15,11,7,.08);max-height:0;overflow:hidden;transition:max-height .3s ease;z-index:998}
-      nav ul.open{max-height:340px}
-      nav ul a{width:100%;padding:.9rem 1.5rem;font-size:.95rem;border-radius:0;border-bottom:1px solid rgba(193,89,60,.08)}
-      nav ul a.active{background:transparent;color:var(--terra)}
       .btn-group{flex-direction:column;align-items:stretch}
       .btn{text-align:center}
       .ticker-inner{gap:2rem;font-size:.68rem}
       .eyebrow{font-size:.62rem;letter-spacing:2.5px}
-      footer{grid-template-columns:1fr;text-align:left;gap:2rem}
+      footer{grid-template-columns:1fr;gap:2rem}
     }
     @media(max-width:480px){
-      body{overflow-x:hidden;font-size:.96rem}
+      body{font-size:.96rem}
       .btn{padding:.85rem 1.6rem;font-size:.85rem}
-      nav ul a{padding:1rem 1.5rem;font-size:1rem}
       .hero-left{padding:2rem 1.1rem 1.5rem}
-      .hero-left p{max-width:100%}
       .hero-right{height:230px}
       h1{font-size:clamp(2rem,10vw,2.6rem)}
-      .mosaic{grid-template-columns:1fr}
+      .mosaic{grid-template-columns:1fr;grid-auto-rows:200px}
       .dtile:nth-child(1),.dtile:nth-child(4),.dtile:nth-child(7){grid-column:span 1}
-      .dtile{height:200px}
       .feat-body{padding:1.6rem 1.2rem}
       .feat-body p{font-size:.85rem}
       .vhome-in p,.testi p{font-size:.88rem}
@@ -284,7 +292,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="logo-tag">Blog</span>
     </span>
   </a>
-  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
     <span></span><span></span><span></span>
   </button>
   <ul id="navMenu">
@@ -295,20 +303,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <li><a href="contact.html">Contact</a></li>
   </ul>
 </nav>
-<script>
-  (function(){
-    var t=document.getElementById('navToggle'),m=document.getElementById('navMenu');
-    if(!t||!m)return;
-    t.addEventListener('click',function(){
-      var open=m.classList.toggle('open');
-      t.classList.toggle('open',open);
-      t.setAttribute('aria-expanded',open?'true':'false');
-    });
-    m.querySelectorAll('a').forEach(function(a){
-      a.addEventListener('click',function(){m.classList.remove('open');t.classList.remove('open');t.setAttribute('aria-expanded','false');});
-    });
-  })();
-</script>
 
 <main>
 <section class="hero" aria-label="Welcome to WanderLust Blog">
@@ -373,7 +367,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="feat-body">
       <p class="tag">⭐ Featured · Iceland</p>
       <h2>Chasing the Northern Lights Across Iceland's Ring Road</h2>
-      <p class="meta">April 22, 2026 &nbsp;·&nbsp; 14 min read &nbsp;·&nbsp; Maya Chen</p>
+      <p class="meta">April 22, 2026 &nbsp;·&nbsp; 14 min read &nbsp;·&nbsp; Varun Lalwani</p>
       <p>Nine days, one campervan, and the most surreal skies on Earth. This is the story of our imperfect, magical drive around the entire island — where every breakdown led to an unexpected discovery.</p>
       <a href="blog.html" class="btn-g">Read Full Story →</a>
     </div>
@@ -399,7 +393,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </main>
 
-<section class="testi" aria-label="Client testimonials">
+<section class="testi" aria-label="Reader testimonials">
   <video class="testi-bg" autoplay muted loop playsinline aria-hidden="true">
     <source src="testi-video.mp4" type="video/mp4"/>
   </video>
@@ -435,7 +429,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <div>
     <p style="color:#a09080;margin-bottom:1rem;font-size:.9rem">Get WanderLust stories every week</p>
-    <div class="nl-form"><input type="email" placeholder="your@email.com" aria-label="Email address"/><button type="button">Subscribe</button></div>
+    <form class="nl-form" id="nlForm" novalidate>
+      <input type="email" id="nlEmail" name="email" placeholder="your@email.com" aria-label="Email address" autocomplete="email" required/>
+      <button type="submit" id="nlBtn">Subscribe</button>
+    </form>
+    <p class="nl-msg" id="nlMsg" role="status" aria-live="polite"></p>
     <p style="font-size:.75rem;color:#5a4f42">✓ Free forever &nbsp;·&nbsp; ✓ Unsubscribe anytime &nbsp;·&nbsp; ✓ No spam</p>
   </div>
 </section>
@@ -451,5 +449,76 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div><h4>Follow Along</h4><ul><li><a href="https://www.instagram.com/wanderluststories.co/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/@wanderlust_travelblog" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://x.com/wanderlust_trl" target="_blank" rel="noopener">Twitter / X</a></li><li><a href="https://www.facebook.com/profile.php?id=61593307527985" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.pinterest.com/wanderlustblogtravel/" target="_blank" rel="noopener">Pinterest</a></li><li><a href="https://www.linkedin.com/company/wandertravellust" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.tumblr.com/wanderlustblogtravel" target="_blank" rel="noopener">Tumblr</a></li><li><a href="https://mastodon.social/@wanderbloglust" target="_blank" rel="noopener">Mastodon</a></li><li><a href="https://bsky.app/profile/wander-lustblog.bsky.social" target="_blank" rel="noopener">Bluesky</a></li></ul></div>
 </footer>
 <div class="fbot"><span>© 2026 WanderLust Blog. All rights reserved.</span><span>Made with ❤️ somewhere in the world</span></div>
+
+<script>
+(function(){
+  /* ---------- Mobile menu ---------- */
+  var t = document.getElementById('navToggle');
+  var m = document.getElementById('navMenu');
+  function closeMenu(){
+    m.classList.remove('open');
+    t.classList.remove('open');
+    t.setAttribute('aria-expanded','false');
+  }
+  t.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = m.classList.toggle('open');
+    t.classList.toggle('open', open);
+    t.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  m.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+  document.addEventListener('click', function(e){
+    if(!m.contains(e.target) && !t.contains(e.target)) closeMenu();
+  });
+  window.addEventListener('resize', function(){
+    if(window.innerWidth > 900) closeMenu();
+  });
+
+  /* ---------- Newsletter ---------- */
+  var form = document.getElementById('nlForm');
+  var emailEl = document.getElementById('nlEmail');
+  var btn = document.getElementById('nlBtn');
+  var msg = document.getElementById('nlMsg');
+  function say(text, cls){ msg.textContent = text; msg.className = 'nl-msg' + (cls ? ' ' + cls : ''); }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = emailEl.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      say('Please enter a valid email address.', 'err');
+      emailEl.focus();
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Subscribing…';
+    say('');
+    fetch('https://formsubmit.co/ajax/wander.lustblog@outlook.com', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify({
+        email: email,
+        _subject: 'New newsletter subscriber — WanderLust Blog',
+        _captcha: 'false',
+        _template: 'table'
+      })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if(res && (res.success === true || res.success === 'true')){
+        say("✓ You're in! Thanks for subscribing.", 'ok');
+        form.reset();
+        btn.textContent = 'Subscribed ✓';
+      } else {
+        throw new Error('fail');
+      }
+    })
+    .catch(function(){
+      say('Something went wrong. Please try again.', 'err');
+      btn.disabled = false;
+      btn.textContent = 'Subscribe';
+    });
+  });
+})();
+</script>
 </body>
 </html>
