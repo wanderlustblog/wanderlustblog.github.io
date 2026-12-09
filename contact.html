@@ -32,7 +32,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{--terra:#c1593c;--deep:#0f0b07;--gold:#d4a853;--cream:#faf7f2;--sand:#f0e8da;--muted:#7a6d5e}
+    :root{--terra:#c1593c;--deep:#0f0b07;--gold:#d4a853;--cream:#faf7f2;--sand:#f0e8da;--muted:#7a6d5e;--ok:#2e8b57}
     body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--deep);overflow-x:hidden}
     nav{position:fixed;top:0;width:100%;z-index:999;display:flex;justify-content:space-between;align-items:center;padding:0 4rem;height:70px;background:rgba(250,247,242,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(193,89,60,.15)}
     .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -40,11 +40,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .logo-text{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--terra)}
     .logo-text em{color:var(--gold);font-style:italic}
     nav ul{list-style:none;display:flex;gap:.2rem;align-items:center}
-    nav ul a{text-decoration:none;color:var(--deep);font-size:.88rem;font-weight:500;padding:.4rem .9rem;border-radius:2px;transition:all .2s}
+    nav ul a{text-decoration:none;color:var(--deep);font-size:.88rem;font-weight:500;padding:.4rem .9rem;border-radius:2px;transition:all .2s;white-space:nowrap}
     nav ul a:hover{color:var(--terra)}
     nav ul a.active{background:var(--terra);color:#fff}
+    /* HAMBURGER (hidden on desktop) */
+    .menu-btn{display:none;background:none;border:none;cursor:pointer;width:42px;height:42px;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+    .menu-btn span{display:block;width:24px;height:2px;background:var(--deep);border-radius:2px;transition:transform .3s,opacity .3s}
+    .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .menu-btn.open span:nth-child(2){opacity:0}
+    .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
     /* PAGE HEADER */
-    .ph{padding:9rem 4rem 4.5rem;background:var(--deep);text-align:center}
+    .ph{padding:9rem 4rem 4.5rem;background:var(--deep);text-align:center;position:relative;overflow:hidden}
+    .ph::before,.ph::after{content:'';position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(193,89,60,.28),transparent 70%);animation:float 9s ease-in-out infinite}
+    .ph::before{width:340px;height:340px;left:-80px;top:-60px}
+    .ph::after{width:280px;height:280px;right:-60px;bottom:-80px;animation-delay:-4s;background:radial-gradient(circle,rgba(212,168,83,.22),transparent 70%)}
+    .ph>*{position:relative;z-index:1;animation:fadeUp .8s ease both}
+    .ph h1{animation-delay:.1s}.ph p:last-child{animation-delay:.2s}
     .eyebrow{font-size:.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--terra);display:flex;align-items:center;justify-content:center;gap:.6rem;margin-bottom:1rem}
     .eyebrow::before,.eyebrow::after{content:'';display:inline-block;width:28px;height:1px;background:var(--terra)}
     .ph h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4rem);color:var(--cream);font-weight:600}
@@ -53,34 +64,69 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .clayout{max-width:1100px;margin:6rem auto;padding:0 4rem;display:grid;grid-template-columns:1fr 1.6fr;gap:5rem;align-items:start}
     /* INFO */
     .ci .eyebrow{justify-content:flex-start;margin-bottom:1rem}
+    .ci .eyebrow::after{display:none}
     .ci h2{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;margin-bottom:1rem;line-height:1.2}
     .ci>p{color:var(--muted);line-height:1.8;margin-bottom:2.5rem;font-size:.92rem}
     .clist{display:flex;flex-direction:column;gap:1.5rem;margin-bottom:2.5rem}
-    .citem{display:flex;gap:1rem;align-items:flex-start}
-    .cicon{width:44px;height:44px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+    .citem{display:flex;gap:1rem;align-items:flex-start;animation:fadeUp .7s ease both}
+    .citem:nth-child(1){animation-delay:.1s}.citem:nth-child(2){animation-delay:.2s}.citem:nth-child(3){animation-delay:.3s}.citem:nth-child(4){animation-delay:.4s}
+    .cicon{width:44px;height:44px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;transition:transform .3s,background .3s}
+    .citem:hover .cicon{transform:scale(1.12) rotate(-6deg);background:#f4d9cf}
     .citem-text h4{font-size:.85rem;font-weight:600;margin-bottom:.2rem}
-    .citem-text p{font-size:.86rem;color:var(--muted)}
+    .citem-text p{font-size:.86rem;color:var(--muted);word-break:break-word}
     .citem-text a{color:var(--muted);text-decoration:none}
     .citem-text a:hover{color:var(--terra)}
-    .socials{display:flex;gap:.7rem}
-    .slink{width:38px;height:38px;border:1.5px solid rgba(15,11,7,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;color:var(--muted);text-decoration:none;transition:all .2s}
-    .slink:hover{background:var(--terra);color:#fff;border-color:var(--terra)}
+    .socials{display:flex;gap:.7rem;flex-wrap:wrap}
+    .slink{width:38px;height:38px;border:1.5px solid rgba(15,11,7,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;color:var(--muted);text-decoration:none;transition:all .25s}
+    .slink:hover{background:var(--terra);color:#fff;border-color:var(--terra);transform:translateY(-4px)}
     /* FORM */
-    .cform{background:#fff;border-radius:4px;padding:3rem;box-shadow:0 4px 28px rgba(15,11,7,.1)}
-    .cform h3{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:600;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid rgba(15,11,7,.08)}
-    .frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
-    .fg{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem}
-    .fg label{font-size:.78rem;font-weight:600;color:var(--deep);letter-spacing:.3px;text-transform:uppercase}
-    .fg input,.fg select,.fg textarea{padding:.75rem 1rem;border:1.5px solid rgba(15,11,7,.12);background:var(--cream);font-family:'Outfit',sans-serif;font-size:.9rem;color:var(--deep);outline:none;border-radius:2px;transition:border-color .2s}
-    .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--terra)}
+    .cform{background:#fff;border-radius:4px;padding:0 3rem 3rem;box-shadow:0 4px 28px rgba(15,11,7,.1);position:relative;overflow:hidden;animation:slideIn .9s ease both .15s}
+    .fprog{height:5px;background:var(--sand);margin:0 -3rem 2.2rem}
+    .fprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--terra),var(--gold));border-radius:0 4px 4px 0;transition:width .45s cubic-bezier(.4,0,.2,1)}
+    .cform h3{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:600;margin-bottom:.4rem}
+    .fstatus{font-size:.76rem;color:var(--muted);margin-bottom:1.6rem;padding-bottom:1rem;border-bottom:1px solid rgba(15,11,7,.08);transition:color .3s}
+    .fstatus.done{color:var(--ok);font-weight:600}
+    .frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .fg{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem;position:relative}
+    .fg label{font-size:.78rem;font-weight:600;color:var(--deep);letter-spacing:.3px;text-transform:uppercase;transition:color .2s}
+    .fg:focus-within label{color:var(--terra)}
+    .fg input,.fg select,.fg textarea{padding:.75rem 2.4rem .75rem 1rem;border:1.5px solid rgba(15,11,7,.12);background:var(--cream);font-family:'Outfit',sans-serif;font-size:.9rem;color:var(--deep);outline:none;border-radius:2px;transition:border-color .25s,box-shadow .25s,background .25s,transform .25s;width:100%}
+    .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--terra);background:#fff;box-shadow:0 0 0 4px rgba(193,89,60,.12);transform:translateY(-1px)}
     .fg textarea{resize:vertical;min-height:130px}
-    .sbtn{width:100%;padding:.95rem;background:var(--terra);color:#fff;border:none;font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:500;cursor:pointer;border-radius:2px;letter-spacing:.3px;transition:all .2s}
-    .sbtn:hover{background:#a84530;transform:translateY(-1px)}
+    .fg::after{content:'✓';position:absolute;right:.85rem;top:2.05rem;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;font-size:.72rem;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(0);transition:opacity .25s,transform .35s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+    .fg.filled::after{opacity:1;transform:scale(1)}
+    .fg.filled input,.fg.filled select,.fg.filled textarea{border-color:rgba(46,139,87,.55)}
+    .fg select{appearance:none;-webkit-appearance:none;background-image:none}
+    .fg.invalid input,.fg.invalid select,.fg.invalid textarea{border-color:#d9534f;animation:shake .45s}
+    .ferr{display:none;background:#fdecea;color:#b3261e;border-radius:3px;padding:.8rem 1rem;font-size:.84rem;margin-bottom:1rem;animation:fadeUp .4s ease}
+    .ferr.show{display:block}
+    .sbtn{width:100%;padding:.95rem;background:var(--terra);color:#fff;border:none;font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:500;cursor:pointer;border-radius:2px;letter-spacing:.3px;transition:all .25s;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:.5rem}
+    .sbtn::before{content:'';position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);transition:left .6s}
+    .sbtn:hover::before{left:130%}
+    .sbtn:hover{background:#a84530;transform:translateY(-2px);box-shadow:0 10px 24px rgba(193,89,60,.32)}
+    .sbtn .plane{display:inline-block;transition:transform .4s}
+    .sbtn:hover .plane{transform:translate(5px,-4px) rotate(8deg)}
+    .sbtn .spin{display:none;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+    .sbtn.loading{pointer-events:none;background:#a84530}
+    .sbtn.loading .spin{display:inline-block}
+    .sbtn.loading .plane{display:none}
     .fnote{font-size:.75rem;color:var(--muted);text-align:center;margin-top:.8rem}
-    .success{display:none;text-align:center;padding:1.5rem;background:#f0f9f0;border-radius:3px;margin-top:1rem}
-    .success.show{display:block}
-    .success h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:#2e7d32;margin-bottom:.4rem}
-    .success p{font-size:.86rem;color:#4caf50}
+    /* SUCCESS OVERLAY */
+    .overlay{position:fixed;inset:0;z-index:2000;background:rgba(15,11,7,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+    .overlay.show{opacity:1;visibility:visible}
+    .ocard{background:#fff;border-radius:6px;padding:2.8rem 2.4rem;max-width:420px;width:100%;text-align:center;transform:scale(.8) translateY(20px);transition:transform .5s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden}
+    .overlay.show .ocard{transform:scale(1) translateY(0)}
+    .ocheck{width:92px;height:92px;margin:0 auto 1.2rem}
+    .ocheck circle{fill:none;stroke:var(--ok);stroke-width:4;stroke-dasharray:283;stroke-dashoffset:283;transform:rotate(-90deg);transform-origin:50% 50%}
+    .ocheck path{fill:none;stroke:var(--ok);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
+    .overlay.show .ocheck circle{animation:draw .7s ease .2s forwards}
+    .overlay.show .ocheck path{animation:draw .45s ease .8s forwards}
+    .ocard h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;margin-bottom:.5rem}
+    .ocard p{color:var(--muted);font-size:.9rem;line-height:1.7}
+    .obar{height:4px;background:var(--sand);border-radius:4px;margin-top:1.6rem;overflow:hidden}
+    .obar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--terra),var(--gold))}
+    .overlay.show .obar i{animation:fill 2.6s linear forwards}
+    .osmall{font-size:.76rem;color:var(--muted);margin-top:.7rem}
     /* FAQ */
     .faq{max-width:800px;margin:0 auto 6rem;padding:0 4rem}
     .faq-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;text-align:center;margin-bottom:2.5rem}
@@ -88,11 +134,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .fq{display:flex;justify-content:space-between;align-items:center;font-weight:500;font-size:.93rem}
     .ftoggle{font-size:1.2rem;color:var(--terra);transition:transform .3s;flex-shrink:0;margin-left:1rem}
     .fa{max-height:0;overflow:hidden;transition:max-height .35s ease;font-size:.87rem;color:var(--muted);line-height:1.75}
-    .fitem.open .fa{max-height:200px;padding-top:.8rem}
+    .fitem.open .fa{max-height:400px;padding-top:.8rem}
     .fitem.open .ftoggle{transform:rotate(45deg)}
     /* MAP STRIP */
     .mstrip{background:var(--deep);padding:4rem;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
-    .mloc{color:var(--cream)}
+    .mloc{color:var(--cream);transition:transform .3s}
+    .mloc:hover{transform:translateY(-6px)}
     .mloc .flag{font-size:2rem;margin-bottom:.5rem}
     .mloc h4{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);margin-bottom:.2rem;font-weight:600}
     .mloc p{font-size:.78rem;color:#a09080}
@@ -103,15 +150,40 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     footer ul a:hover{color:var(--gold)}
     .fb-brand p{margin-top:.8rem;line-height:1.7;font-size:.82rem}
     .fbot{background:#030201;color:#3a342c;padding:1rem 4rem;font-size:.77rem;display:flex;justify-content:space-between;align-items:center}
+    /* KEYFRAMES */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,24px)}}
+    @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes draw{to{stroke-dashoffset:0}}
+    @keyframes fill{to{width:100%}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+
+    /* ===== RESPONSIVE ===== */
     @media(max-width:900px){
-      nav{padding:0 1.5rem}
+      /* mobile navbar */
+      nav{padding:0 1.2rem}
+      .menu-btn{display:flex}
+      nav ul{position:absolute;top:70px;left:0;width:100%;background:rgba(250,247,242,.99);flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.2rem 1rem;border-bottom:1px solid rgba(193,89,60,.15);box-shadow:0 12px 24px rgba(15,11,7,.1);max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .3s,opacity .25s,visibility .25s}
+      nav ul.open{max-height:400px;opacity:1;visibility:visible}
+      nav ul li{border-bottom:1px solid rgba(15,11,7,.07)}
+      nav ul li:last-child{border-bottom:none}
+      nav ul a{display:block;padding:.9rem .5rem;font-size:.95rem}
+
       .ph{padding:7rem 1.5rem 3rem}
       .clayout{grid-template-columns:1fr;padding:0 1.5rem;margin:3rem auto;gap:2.5rem}
-      .frow{grid-template-columns:1fr}
-      .faq{padding:0 1.5rem}
-      .mstrip{grid-template-columns:1fr 1fr;padding:2rem}
+      .frow{grid-template-columns:1fr;gap:0}
+      .cform{padding:0 1.5rem 2rem}
+      .fprog{margin:0 -1.5rem 1.8rem}
+      .faq{padding:0 1.5rem;margin-bottom:3rem}
+      .mstrip{grid-template-columns:1fr 1fr;padding:2.5rem 1.5rem}
       footer{grid-template-columns:1fr 1fr;padding:2rem 1.5rem}
       .fbot{flex-direction:column;gap:.5rem;padding:1rem 1.5rem;text-align:center}
+    }
+    @media(max-width:520px){
+      footer{grid-template-columns:1fr}
+      .ocard{padding:2.2rem 1.4rem}
     }
   </style>
 </head>
@@ -131,7 +203,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </svg>
     <span class="logo-text">Wander<em>Lust</em></span>
   </a>
-  <ul>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul id="navMenu">
     <li><a href="index.html">Home</a></li>
     <li><a href="blog.html">Blog</a></li>
     <li><a href="visa.html">Visa Guide</a></li>
@@ -184,19 +259,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- FORM SIDE -->
   <div class="cform">
+    <div class="fprog" aria-hidden="true"><i id="fprogBar"></i></div>
     <h3>Send Us a Message</h3>
-    <form id="contactForm" action="https://formsubmit.co/wander.lustblog@outlook.com" method="POST">
+    <p class="fstatus" id="fstatus">0 of 5 fields filled</p>
+    <form id="contactForm" action="https://formsubmit.co/wander.lustblog@outlook.com" method="POST" novalidate>
       <input type="hidden" name="_subject" value="New message from WanderLust Blog contact form"/>
       <input type="hidden" name="_captcha" value="false"/>
+      <input type="hidden" name="_template" value="table"/>
+      <input type="hidden" name="_next" value="https://wanderlustblog.github.io/thank-you.html"/>
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"/>
       <div class="frow">
-        <div class="fg"><label for="fname">First Name</label><input type="text" id="fname" name="first_name" placeholder="Maya" autocomplete="given-name" required/></div>
-        <div class="fg"><label for="lname">Last Name</label><input type="text" id="lname" name="last_name" placeholder="Chen" autocomplete="family-name" required/></div>
+        <div class="fg"><label for="fname">First Name</label><input type="text" id="fname" name="first_name" placeholder="Your first name" autocomplete="given-name" required/></div>
+        <div class="fg"><label for="lname">Last Name</label><input type="text" id="lname" name="last_name" placeholder="Your last name" autocomplete="family-name" required/></div>
       </div>
       <div class="fg"><label for="email">Email Address</label><input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required/></div>
       <div class="fg">
         <label for="subject">Subject</label>
-        <select id="subject" name="subject" required>
+        <select id="subject" name="topic" required>
           <option value="">Select a topic...</option>
           <option>General Enquiry</option>
           <option>Collaboration / Partnership</option>
@@ -207,7 +286,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </select>
       </div>
       <div class="fg"><label for="msg">Your Message</label><textarea id="msg" name="message" placeholder="Tell us about your trip, your idea, or your favourite hidden gem..." required></textarea></div>
-      <button class="sbtn" type="submit">Send Message ✈</button>
+      <div class="ferr" id="ferr" role="alert">Something went wrong sending your message. Please try again, or email us at wander.lustblog@outlook.com.</div>
+      <button class="sbtn" type="submit" id="sbtn"><span class="spin"></span><span class="btn-text">Send Message</span><span class="plane">✈</span></button>
       <p class="fnote">WanderLust Blog respects your privacy. No spam, ever.</p>
     </form>
   </div>
@@ -247,6 +327,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </main>
 
+<!-- SUCCESS OVERLAY -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-live="polite" aria-labelledby="otitle">
+  <div class="ocard">
+    <svg class="ocheck" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="45"/>
+      <path d="M30 52 L45 67 L72 36"/>
+    </svg>
+    <h3 id="otitle">Message Sent!</h3>
+    <p>Thank you for reaching out. We'll reply within 48 hours.</p>
+    <div class="obar"><i></i></div>
+    <p class="osmall">Taking you to the thank-you page…</p>
+  </div>
+</div>
+
 <footer>
   <div class="fb-brand">
     <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--terra)">Wander<em style="color:var(--gold);font-style:italic">Lust</em></div>
@@ -259,13 +353,121 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="fbot"><span>© 2026 WanderLust Blog. All rights reserved.</span><span>Crafted for travelers, one story at a time</span></div>
 
 <script>
-  document.querySelectorAll('.fitem').forEach(item => {
-    item.addEventListener('click', () => {
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.fitem').forEach(i => i.classList.remove('open'));
-      if (!isOpen) item.classList.add('open');
+(function(){
+  /* ---------- Mobile menu ---------- */
+  var menuBtn = document.getElementById('menuBtn');
+  var navMenu = document.getElementById('navMenu');
+  function closeMenu(){
+    menuBtn.classList.remove('open');
+    navMenu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+  }
+  menuBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = navMenu.classList.toggle('open');
+    menuBtn.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  document.addEventListener('click', function(e){
+    if(!navMenu.contains(e.target)) closeMenu();
+  });
+  window.addEventListener('resize', function(){
+    if(window.innerWidth > 900) closeMenu();
+  });
+
+  /* ---------- FAQ ---------- */
+  document.querySelectorAll('.fitem').forEach(function(item){
+    item.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.fitem').forEach(function(i){ i.classList.remove('open'); });
+      if(!isOpen) item.classList.add('open');
     });
   });
+
+  /* ---------- Contact form ---------- */
+  var form = document.getElementById('contactForm');
+  var bar = document.getElementById('fprogBar');
+  var statusEl = document.getElementById('fstatus');
+  var sbtn = document.getElementById('sbtn');
+  var btnText = sbtn.querySelector('.btn-text');
+  var ferr = document.getElementById('ferr');
+  var overlay = document.getElementById('overlay');
+  var fields = Array.prototype.slice.call(form.querySelectorAll('input[required], select[required], textarea[required]'));
+
+  function isValid(el){
+    if(!el.value.trim()) return false;
+    return el.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()) : true;
+  }
+
+  function updateProgress(){
+    var done = 0;
+    fields.forEach(function(el){
+      var ok = isValid(el);
+      el.parentNode.classList.toggle('filled', ok);
+      if(ok){ done++; el.parentNode.classList.remove('invalid'); }
+    });
+    bar.style.width = (done / fields.length * 100) + '%';
+    statusEl.textContent = done === fields.length
+      ? 'All set — ready to send ✈'
+      : done + ' of ' + fields.length + ' fields filled';
+    statusEl.classList.toggle('done', done === fields.length);
+  }
+  form.addEventListener('input', updateProgress);
+  form.addEventListener('change', updateProgress);
+  updateProgress();
+
+  function showError(){
+    ferr.classList.add('show');
+    sbtn.classList.remove('loading');
+    sbtn.disabled = false;
+    btnText.textContent = 'Send Message';
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    ferr.classList.remove('show');
+
+    /* validate + shake invalid fields */
+    var firstBad = null;
+    fields.forEach(function(el){
+      var bad = !isValid(el);
+      el.parentNode.classList.remove('invalid');
+      if(bad){
+        void el.parentNode.offsetWidth; /* restart shake animation */
+        el.parentNode.classList.add('invalid');
+        if(!firstBad) firstBad = el;
+      }
+    });
+    if(firstBad){ firstBad.focus(); return; }
+
+    /* sending animation */
+    sbtn.classList.add('loading');
+    sbtn.disabled = true;
+    btnText.textContent = 'Sending…';
+
+    var data = {};
+    new FormData(form).forEach(function(v,k){ data[k] = v; });
+
+    fetch('https://formsubmit.co/ajax/wander.lustblog@outlook.com', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify(data)
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if(res && (res.success === true || res.success === 'true')){
+        try { sessionStorage.setItem('wl_name', (data.first_name || '').trim()); } catch(err){}
+        overlay.classList.add('show');
+        form.reset();
+        updateProgress();
+        setTimeout(function(){ window.location.href = 'thank-you.html'; }, 2800);
+      } else {
+        showError();
+      }
+    })
+    .catch(showError);
+  });
+})();
 </script>
 </body>
 </html>
