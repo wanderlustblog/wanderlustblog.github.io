@@ -4,15 +4,17 @@
  *
  * Automatically translates EVERY English .html file in the repo
  * (including subfolders like blog/ and visa/) into each language listed
- * in LANGUAGES, mirrors the folder structure under /<lang>/, and injects
- * correct <link rel="alternate" hreflang="..."> tags into every language
- * version (including the English original).
+ * in LANGUAGES, mirrors the folder structure under /<lang>/, rewrites
+ * canonical/og:url/asset paths so translated pages are valid and indexable,
+ * and injects reciprocal <link rel="alternate" hreflang="..."> tags into
+ * every language version (including the English original).
+ *
+ * Supported APIs:
+ *   - DEEPL_API_KEY            (used for ar, fr, de, pt, ro, ru, es, tr)
+ *   - GOOGLE_TRANSLATE_API_KEY (used for af, bn, ms — or all 11 if no DeepL key)
  *
  * Usage:
- *   DEEPL_API_KEY=xxxx node scripts/translate-site.js
- *
- * Designed to run in CI (see .github/workflows/translate.yml) but works
- * fine locally too.
+ *   DEEPL_API_KEY=xxxx GOOGLE_TRANSLATE_API_KEY=yyyy node scripts/translate-site.js
  */
 
 const fs = require("fs");
@@ -22,43 +24,52 @@ const cheerio = require("cheerio");
 const fetch = require("node-fetch");
 
 // ---------------------------------------------------------------------------
-// CONFIG — edit this to match your site
+// CONFIG
 // ---------------------------------------------------------------------------
 
-const SITE_ROOT = path.resolve(__dirname, "..");     // repo root
+const SITE_ROOT = path.resolve(__dirname, ".."); // repo root
 const BASE_URL = "https://wanderlustblog.github.io"; // no trailing slash
 
-// Target languages: DeepL language code -> hreflang code
+// Folder/hreflang code -> { deepl: DeepL target code or null, google: Google Translate code, locale: og:locale }
 const LANGUAGES = {
-  es: "es",       // Spanish
-  fr: "fr",       // French
-  de: "de",       // German
-  pt: "pt-BR",    // Portuguese (Brazilian)
-  ja: "ja",       // Japanese
-  "zh-CN": "zh",  // Chinese (Simplified)
-  ar: "ar",       // Arabic
-  ru: "ru",       // Russian
-  ko: "ko",       // Korean
+  af: { deepl: null, google: "af", locale: "af_ZA" },
+  ar: { deepl: "AR", google: "ar", locale: "ar_AR" },
+  bn: { deepl: null, google: "bn", locale: "bn_BD" },
+  fr: { deepl: "FR", google: "fr", locale: "fr_FR" },
+  de: { deepl: "DE", google: "de", locale: "de_DE" },
+  pt: { deepl: "PT-BR", google: "pt", locale: "pt_BR" },
+  ro: { deepl: "RO", google: "ro", locale: "ro_RO" },
+  ru: { deepl: "RU", google: "ru", locale: "ru_RU" },
+  es: { deepl: "ES", google: "es", locale: "es_ES" },
+  tr: { deepl: "TR", google: "tr", locale: "tr_TR" },
+  ms: { deepl: null, google: "ms", locale: "ms_MY" },
 };
 
-const DEEPL_API_KEY = process.env.DEEPL_API_KEY;
-const DEEPL_ENDPOINT = process.env.DEEPL_FREE === "false"
-  ? "https://api.deepl.com/v2/translate"
-  : "https://api-free.deepl.com/v2/translate";
+const DEEPL_API_KEY = process.env.DEEPL_API_KEY || "";
+const DEEPL_ENDPOINT =
+  process.env.DEEPL_FREE === "false"
+    ? "https://api.deepl.com/v2/translate"
+    : "https://api-free.deepl.com/v2/translate";
 
-if (!DEEPL_API_KEY) {
-  console.error("ERROR: DEEPL_API_KEY environment variable is not set.");
+const GOOGLE_TRANSLATE_API_KEY = process.env.GOOGLE_TRANSLATE_API_KEY || "";
+const GOOGLE_ENDPOINT = "https://translation.googleapis.com/language/translate/v2";
+
+if (!DEEPL_API_KEY && !GOOGLE_TRANSLATE_API_KEY) {
+  console.error(
+    "ERROR: Set DEEPL_API_KEY and/or GOOGLE_TRANSLATE_API_KEY environment variable."
+  );
   process.exit(1);
 }
 
-// Folders we never walk into (language output folders get added below)
+// Folders we never walk into
 const EXCLUDE_DIRS = new Set([
   ".git",
   ".github",
   "node_modules",
   "scripts",
   "videos",
-  ...Object.keys(LANGUAGES), // don't re-translate already-translated output
+  "images",
+  ...Object.keys(LANGUAGES),
 ]);
 
 // Specific filenames we never translate/copy
@@ -67,13 +78,11 @@ const EXCLUDE_FILENAMES = new Set(["sidemap.html", "404.html"]);
 // Filename prefixes we never translate/copy (site-verification files etc.)
 const EXCLUDE_PREFIXES = ["google", "yandex_", "pinterest-", "bing", "BingSiteAuth"];
 
-// Languages that read right-to-left — their <html> tag needs dir="rtl"
+// Languages that read right-to-left
 const RTL_LANGUAGES = new Set(["ar"]);
 
 const SKIP_TAGS = new Set(["script", "style", "code", "pre"]);
 
-// Cache file that tracks a hash of each English source page's content, so
-// we only pay DeepL for pages that actually changed since the last run.
 const CACHE_PATH = path.join(SITE_ROOT, "scripts", ".translation-cache.json");
 
 function loadCache() {
@@ -90,6 +99,29 @@ function saveCache(cache) {
 
 function hashContent(str) {
   return crypto.createHash("sha256").update(str, "utf8").digest("hex");
+}
+
+function urlFor(lang, relPath) {
+  if (lang === "en") {
+    return relPath === "index.html" ? `${BASE_URL}/` : `${BASE_URL}/${relPath}`;
+  }
+  return relPath === "index.html"
+    ? `${BASE_URL}/${lang}/`
+    : `${BASE_URL}/${lang}/${relPath}`;
+}
+
+function toRootRelativeAsset(assetUrl, pageRelPath) {
+  if (
+    !assetUrl ||
+    assetUrl.startsWith("/") ||
+    assetUrl.startsWith("#") ||
+    /^(https?:|data:|mailto:|tel:|javascript:)/i.test(assetUrl)
+  ) {
+    return assetUrl;
+  }
+  const pageDir = path.posix.dirname(pageRelPath);
+  const joined = pageDir === "." ? assetUrl : path.posix.join(pageDir, assetUrl);
+  return "/" + path.posix.normalize(joined).replace(/^(\.\.\/)+/, "");
 }
 
 // ---------------------------------------------------------------------------
@@ -124,13 +156,12 @@ function findHtmlFiles() {
 }
 
 // ---------------------------------------------------------------------------
-// Translation helper (batches text to stay under DeepL request limits)
+// Translation helpers (DeepL + Google Cloud Translation v2)
 // ---------------------------------------------------------------------------
 
-async function translateBatch(texts, targetLang) {
-  if (texts.length === 0) return [];
+async function translateBatchDeepL(texts, deeplTarget) {
   const params = new URLSearchParams();
-  params.append("target_lang", targetLang.toUpperCase());
+  params.append("target_lang", deeplTarget);
   params.append("tag_handling", "html");
   texts.forEach((t) => params.append("text", t));
 
@@ -138,7 +169,7 @@ async function translateBatch(texts, targetLang) {
     method: "POST",
     headers: {
       "Content-Type": "application/x-www-form-urlencoded",
-      "Authorization": `DeepL-Auth-Key ${DEEPL_API_KEY}`,
+      Authorization: `DeepL-Auth-Key ${DEEPL_API_KEY}`,
     },
     body: params,
   });
@@ -152,6 +183,46 @@ async function translateBatch(texts, targetLang) {
   return data.translations.map((t) => t.text);
 }
 
+async function translateBatchGoogle(texts, googleTarget) {
+  const res = await fetch(`${GOOGLE_ENDPOINT}?key=${encodeURIComponent(GOOGLE_TRANSLATE_API_KEY)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      q: texts,
+      source: "en",
+      target: googleTarget,
+      format: "text",
+    }),
+  });
+
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`Google Translate API error ${res.status}: ${body}`);
+  }
+
+  const data = await res.json();
+  return data.data.translations.map((t) => t.translatedText);
+}
+
+function canTranslateLang(lang) {
+  const cfg = LANGUAGES[lang];
+  if (DEEPL_API_KEY && cfg.deepl) return "deepl";
+  if (GOOGLE_TRANSLATE_API_KEY && cfg.google) return "google";
+  return null;
+}
+
+async function translateBatch(texts, lang) {
+  if (texts.length === 0) return [];
+  const backend = canTranslateLang(lang);
+  if (backend === "deepl") {
+    return translateBatchDeepL(texts, LANGUAGES[lang].deepl);
+  }
+  if (backend === "google") {
+    return translateBatchGoogle(texts, LANGUAGES[lang].google);
+  }
+  throw new Error(`No translation backend configured for language "${lang}".`);
+}
+
 function chunk(arr, size) {
   const out = [];
   for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
@@ -159,10 +230,10 @@ function chunk(arr, size) {
 }
 
 // ---------------------------------------------------------------------------
-// HTML translation: walk text nodes + key attributes, translate, rebuild
+// HTML translation: walk text nodes + key attributes, translate, fix SEO/assets
 // ---------------------------------------------------------------------------
 
-async function translateHtmlFile(srcPath, targetLang, allRelPaths) {
+async function translateHtmlFile(srcPath, relPath, targetLang, allRelPaths) {
   const html = fs.readFileSync(srcPath, "utf8");
   const $ = cheerio.load(html, { decodeEntities: false });
 
@@ -186,7 +257,9 @@ async function translateHtmlFile(srcPath, targetLang, allRelPaths) {
       return /description|title/i.test(prop || "");
     })
     .each((_, el) => attrTargets.push({ el, attr: "content" }));
-  $("title").each((_, el) => textNodes.push(el.children[0] || el));
+  $("title").each((_, el) => {
+    if (el.children && el.children[0]) textNodes.push(el.children[0]);
+  });
 
   const rawStrings = [
     ...textNodes.map((n) => n.data || $(n).text()),
@@ -195,7 +268,7 @@ async function translateHtmlFile(srcPath, targetLang, allRelPaths) {
 
   const translated = [];
   for (const group of chunk(rawStrings, 50)) {
-    const out = await translateBatch(group, LANGUAGES[targetLang]);
+    const out = await translateBatch(group, targetLang);
     translated.push(...out);
   }
 
@@ -209,26 +282,43 @@ async function translateHtmlFile(srcPath, targetLang, allRelPaths) {
     i++;
   }
 
-  // Rewrite internal absolute links so they point at the translated
-  // equivalent when one exists. Relative links (e.g. "visa.html",
-  // "multiple-entry-visa.html") are left as-is since the folder structure
-  // is mirrored under /<lang>/, so relative paths still resolve correctly.
+  // Self-referencing canonical & og:url so Google indexes each translated page
+  const selfUrl = urlFor(targetLang, relPath);
+  const canonicalEl = $("link[rel='canonical']");
+  if (canonicalEl.length) {
+    canonicalEl.attr("href", selfUrl);
+  } else {
+    $("head").append(`\n  <link rel="canonical" href="${selfUrl}"/>`);
+  }
+  $("meta[property='og:url']").attr("content", selfUrl);
+  $("meta[property='og:locale']").attr("content", LANGUAGES[targetLang].locale);
+
+  // Rewrite relative asset URLs to root-relative so they resolve under /<lang>/
+  $("img[src], source[src], video[src]").each((_, el) => {
+    $(el).attr("src", toRootRelativeAsset($(el).attr("src"), relPath));
+  });
+  $("video[poster]").each((_, el) => {
+    $(el).attr("poster", toRootRelativeAsset($(el).attr("poster"), relPath));
+  });
+  $("link[rel='icon'][href], link[rel='apple-touch-icon'][href]").each((_, el) => {
+    $(el).attr("href", toRootRelativeAsset($(el).attr("href"), relPath));
+  });
+
+  // Rewrite internal absolute links so they point at the translated equivalent
   $("a[href]").each((_, el) => {
     const href = $(el).attr("href");
     if (!href) return;
 
     if (href.startsWith(BASE_URL)) {
-      const relFromSite = href.replace(BASE_URL, "").replace(/^\//, "");
+      const relFromSite = href.replace(BASE_URL, "").replace(/^\//, "") || "index.html";
       if (allRelPaths.includes(relFromSite)) {
-        $(el).attr("href", `${BASE_URL}/${targetLang}/${relFromSite}`);
+        $(el).attr("href", urlFor(targetLang, relFromSite));
       }
     }
   });
 
-  // Set correct <html lang="..."> and dir="rtl" for RTL languages so the
-  // page renders in the right reading direction and browsers/screen
-  // readers know what language they're looking at.
-  $("html").attr("lang", targetLang === "zh-CN" ? "zh-CN" : targetLang);
+  // Set <html lang="..."> and dir="rtl" for RTL languages
+  $("html").attr("lang", targetLang);
   if (RTL_LANGUAGES.has(targetLang)) {
     $("html").attr("dir", "rtl");
   } else {
@@ -252,22 +342,16 @@ function injectHreflangTags(allRelPaths) {
       });
     }
 
-    const tagLines = versions
-      .filter((v) => fs.existsSync(v.filePath))
-      .map((v) => {
-        const url =
-          v.lang === "en"
-            ? `${BASE_URL}/${relPath}`
-            : `${BASE_URL}/${v.lang}/${relPath}`;
-        return `<link rel="alternate" hreflang="${v.lang}" href="${url}" />`;
-      });
+    const existing = versions.filter((v) => fs.existsSync(v.filePath));
+    const tagLines = existing.map(
+      (v) => `<link rel="alternate" hreflang="${v.lang}" href="${urlFor(v.lang, relPath)}" />`
+    );
     tagLines.push(
-      `<link rel="alternate" hreflang="x-default" href="${BASE_URL}/${relPath}" />`
+      `<link rel="alternate" hreflang="x-default" href="${urlFor("en", relPath)}" />`
     );
     const block = tagLines.join("\n");
 
-    for (const v of versions) {
-      if (!fs.existsSync(v.filePath)) continue;
+    for (const v of existing) {
       const html = fs.readFileSync(v.filePath, "utf8");
       const $ = cheerio.load(html, { decodeEntities: false });
       $("head link[rel='alternate'][hreflang]").remove();
@@ -285,6 +369,21 @@ async function main() {
   const allRelPaths = findHtmlFiles();
   console.log(`Found ${allRelPaths.length} English HTML pages.`);
 
+  const activeLangs = Object.keys(LANGUAGES).filter((lang) => {
+    const ok = Boolean(canTranslateLang(lang));
+    if (!ok) {
+      console.warn(
+        `Skipping "${lang}": requires GOOGLE_TRANSLATE_API_KEY (not supported by DeepL).`
+      );
+    }
+    return ok;
+  });
+
+  if (activeLangs.length === 0) {
+    console.error("No languages can be translated with the provided API keys.");
+    process.exit(1);
+  }
+
   const cache = loadCache(); // { "relPath": "sha256hash" }
   let translatedCount = 0;
   let skippedCount = 0;
@@ -296,13 +395,12 @@ async function main() {
       const currentHash = hashContent(sourceHtml);
       const cachedHash = cache[relPath];
 
-      const langsNeeded = Object.keys(LANGUAGES).filter((lang) => {
+      const langsNeeded = activeLangs.filter((lang) => {
         if (cachedHash !== currentHash) return true;
         return !fs.existsSync(path.join(SITE_ROOT, lang, relPath));
       });
 
       if (langsNeeded.length === 0) {
-        console.log(`Unchanged, skipping: ${relPath}`);
         skippedCount++;
         continue;
       }
@@ -312,11 +410,13 @@ async function main() {
         fs.mkdirSync(path.dirname(outPath), { recursive: true });
 
         console.log(`Translating ${relPath} -> ${lang} ...`);
-        const translatedHtml = await translateHtmlFile(srcPath, lang, allRelPaths);
+        const translatedHtml = await translateHtmlFile(srcPath, relPath, lang, allRelPaths);
         fs.writeFileSync(outPath, translatedHtml);
       }
 
-      cache[relPath] = currentHash;
+      if (langsNeeded.length === Object.keys(LANGUAGES).length) {
+        cache[relPath] = currentHash;
+      }
       translatedCount++;
     }
   } finally {
