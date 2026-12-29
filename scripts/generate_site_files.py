@@ -22,7 +22,7 @@ GTM_ID = "GTM-TR9NWVPL"
 
 # Language folders created by the translation pipeline (scripts/translate-site.js).
 # Kept in sync with the LANGUAGES keys there.
-LANGUAGE_CODES = {"es", "fr", "de", "pt", "ja", "zh-CN", "ar", "ru", "ko"}
+LANGUAGE_CODES = {"af", "ar", "bn", "fr", "de", "pt", "ro", "ru", "es", "tr", "ms"}
 
 GTM_SCRIPT = f"""  <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
@@ -163,11 +163,32 @@ def ensure_gtm(html):
 
 def generate_sitemap_xml(pages):
     today = datetime.date.today().isoformat()
-    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
-             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    # Group all existing language versions by their base English path so we can
+    # emit reciprocal <xhtml:link rel="alternate" hreflang="..."/> entries.
+    alternates_by_rest = {}
     for rel_path, _title, _desc in pages:
+        lang, rest = split_lang_prefix(rel_path)
+        code = lang or "en"
+        alternates_by_rest.setdefault(rest, {})[code] = url_for(rel_path)
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+        '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ]
+    for rel_path, _title, _desc in pages:
+        _lang, rest = split_lang_prefix(rel_path)
+        alts = alternates_by_rest.get(rest, {})
         lines.append("  <url>")
         lines.append(f"    <loc>{url_for(rel_path)}</loc>")
+        for code in sorted(alts.keys()):
+            lines.append(
+                f'    <xhtml:link rel="alternate" hreflang="{code}" href="{alts[code]}"/>'
+            )
+        if "en" in alts:
+            lines.append(
+                f'    <xhtml:link rel="alternate" hreflang="x-default" href="{alts["en"]}"/>'
+            )
         lines.append(f"    <lastmod>{today}</lastmod>")
         freq = "daily" if rel_path == "index.html" else "weekly"
         lines.append(f"    <changefreq>{freq}</changefreq>")
