@@ -245,6 +245,23 @@ html.js .panel{display:none}html.js .panel.active{display:block}
   <link rel="alternate" hreflang="tr" href="https://wanderlustblog.github.io/tr/blog/best-time-to-visit-rajasthan.html"/>
   <link rel="alternate" hreflang="ms" href="https://wanderlustblog.github.io/ms/blog/best-time-to-visit-rajasthan.html"/>
   <link rel="alternate" hreflang="x-default" href="https://wanderlustblog.github.io/blog/best-time-to-visit-rajasthan.html"/>
+<style id="wl-mobile-nav-fix">
+.wl-menu-btn{display:none;background:none;border:none;cursor:pointer;width:44px;height:44px;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:5px;flex-shrink:0}
+.wl-menu-btn span{display:block;width:22px;height:2px;background:var(--deep,#0f0b07);border-radius:2px;transition:transform .25s,opacity .25s}
+.wl-menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.wl-menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.wl-menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:900px){
+  nav{padding:0 1.2rem!important}
+  .wl-menu-btn{display:flex!important}
+  nav ul{position:absolute!important;top:70px;left:0;right:0;width:100%!important;background:rgba(250,247,242,.98)!important;backdrop-filter:blur(12px);flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:0 1.2rem!important;border-bottom:1px solid rgba(193,89,60,.15);box-shadow:0 12px 24px rgba(15,11,7,.1);max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .3s ease,opacity .25s ease,padding .25s ease,visibility .25s ease;z-index:1000}
+  nav ul.wl-open{max-height:80vh;overflow-y:auto;opacity:1;visibility:visible;padding:.5rem 1.2rem 1rem!important}
+  nav ul li{border-bottom:1px solid rgba(15,11,7,.06);width:100%}
+  nav ul li:last-child{border-bottom:none}
+  nav ul a{display:flex!important;align-items:center;min-height:44px!important;padding:.65rem .25rem!important;font-size:.95rem!important;width:100%}
+  .qf-table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+</style>
 </head>
 <body>
 <script>document.documentElement.className+=' js';</script>
@@ -260,6 +277,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a href="/es/" class="nav-logo">
     <img loading="lazy" decoding="async" src="/logo.svg" alt="WanderLust Blog logo" width="120" height="38" style="height:38px;width:auto"/>
   </a>
+  <button type="button" class="wl-menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul><li><a href="/es/">Home</a></li><li><a href="/es/blog.html">Blog</a></li><li><a href="/es/visa.html">Visa Guide</a></li><li><a href="/es/about.html">About</a></li><li><a href="/es/contact.html">Contact</a></li></ul>
 </nav>
 
@@ -585,5 +603,24 @@ if(location.search.indexOf("sent=1")>-1){var o=document.getElementById("formOk")
 })();
 </script>
   <script src="/i18n-client.js" defer></script>
+<script id="wl-mobile-nav-js">
+(function(){
+  var btn=document.querySelector('.wl-menu-btn');
+  var navUl=document.querySelector('nav ul');
+  if(!btn||!navUl)return;
+  btn.addEventListener('click',function(){
+    var open=navUl.classList.toggle('wl-open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  navUl.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.innerWidth<=900&&!a.closest('.wl-lang-wrap')){
+        navUl.classList.remove('wl-open');
+        btn.setAttribute('aria-expanded','false');
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>

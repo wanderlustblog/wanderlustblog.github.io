@@ -1,5 +1,13 @@
 /* ── WANDERLUST BLOG I18N (12 LANGUAGES, INSTANT UI, PARALLEL FAST CACHE) ── */
 (function () {
+  try { document.addEventListener('DOMContentLoaded', () => {
+    /* WL_PROTECT_BRAND */
+    document.querySelectorAll('.logo-stack, .logo-text, .nav-logo, a[href^="mailto:"]').forEach(el => {
+      el.setAttribute('translate', 'no');
+      el.classList.add('notranslate');
+    });
+    /* /WL_PROTECT_BRAND */
+  }); } catch(e) {}
   const LANGS = {
     en: { name: 'English', native: 'English', dir: 'ltr' },
     af: { name: 'Afrikaans', native: 'Afrikaans', dir: 'ltr' },
@@ -101,9 +109,13 @@
       }
       .wl-lang-opt:hover { background: #faf7f2; color: #c1593c; }
       .wl-lang-opt.active { background: #c1593c; color: #ffffff; font-weight: 600; }
+            [dir="rtl"] .wl-lang-wrap { margin-left: 0; margin-right: 6px; }
+      [dir="rtl"] .wl-lang-menu { right: auto; left: 0; }
       @media (max-width: 900px) {
-        .wl-lang-wrap { margin: 8px 0 0 0; }
-        .wl-lang-menu { left: 0; right: auto; }
+        .wl-lang-wrap { margin: 8px 0 0 0; width: 100%; display: flex; flex-direction: column; align-items: stretch; }
+        [dir="rtl"] .wl-lang-wrap { margin: 8px 0 0 0; }
+        .wl-lang-btn { justify-content: center; width: 100%; min-height: 44px; }
+        .wl-lang-menu { position: static; width: 100%; min-width: 0; max-height: 240px; margin-top: 6px; box-shadow: none; }
       }
     `;
     document.head.appendChild(style);
