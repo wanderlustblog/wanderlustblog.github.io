@@ -272,13 +272,16 @@
         list.unshift(entry);
         localStorage.setItem('wl_admin_enquiries', JSON.stringify(list.slice(0, 200)));
 
-        // Fast non-blocking submit + instant redirect to thank-you.html for all contact/blog forms
+        // Fast non-blocking submit + open thank-you.html in a new tab
         if (form.id !== 'nlForm' && form.id !== 'contactForm') {
           e.preventDefault();
           if (!form.checkValidity()) { form.reportValidity(); return; }
           const btn = form.querySelector('button[type="submit"]');
-          if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+          const origBtnText = btn ? btn.textContent : '';
           try { sessionStorage.setItem('wl_name', name || ''); } catch (_) {}
+
+          const tyUrl = toLangUrl('/thank-you.html', currentLang);
+          const win = window.open(tyUrl, '_blank', 'noopener');
 
           const payload = Object.assign({}, fields, {
             page: window.location.href,
@@ -295,9 +298,15 @@
             }).catch(() => {});
           } catch (_) {}
 
-          setTimeout(() => {
-            window.location.href = toLangUrl('/thank-you.html', currentLang);
-          }, 150);
+          form.reset();
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = '✓ Sent!';
+            setTimeout(() => { btn.textContent = origBtnText || 'Send Message'; }, 3500);
+          }
+          if (!win) {
+            setTimeout(() => { window.location.href = tyUrl; }, 150);
+          }
         }
       } catch (_) {}
     }, true);
