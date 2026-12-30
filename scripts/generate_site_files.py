@@ -44,6 +44,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 EXCLUDE_FILENAMES = {
     "sidemap.html",
     "404.html",
+    "admin.html",
 }
 EXCLUDE_PREFIXES = ("google", "yandex_", "pinterest-", "bing")
 EXCLUDE_DIRS = {".git", ".github", "node_modules", "scripts"}

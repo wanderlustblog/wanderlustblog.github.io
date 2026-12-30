@@ -23,7 +23,7 @@ LOCALES = {
     "ru": "ru_RU", "es": "es_ES", "tr": "tr_TR", "ms": "ms_MY",
 }
 
-EXCLUDE_FILENAMES = {"sidemap.html", "404.html"}
+EXCLUDE_FILENAMES = {"sidemap.html", "404.html", "admin.html"}
 EXCLUDE_PREFIXES = ("google", "yandex_", "pinterest-", "bing", "BingSiteAuth")
 EXCLUDE_DIRS = {".git", ".github", "node_modules", "scripts", "images", "videos", *LANGS}
 

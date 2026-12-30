@@ -1,13 +1,5 @@
 /* ── WANDERLUST BLOG I18N (12 LANGUAGES, INSTANT UI, PARALLEL FAST CACHE) ── */
 (function () {
-  try { document.addEventListener('DOMContentLoaded', () => {
-    /* WL_PROTECT_BRAND */
-    document.querySelectorAll('.logo-stack, .logo-text, .nav-logo, a[href^="mailto:"]').forEach(el => {
-      el.setAttribute('translate', 'no');
-      el.classList.add('notranslate');
-    });
-    /* /WL_PROTECT_BRAND */
-  }); } catch(e) {}
   const LANGS = {
     en: { name: 'English', native: 'English', dir: 'ltr' },
     af: { name: 'Afrikaans', native: 'Afrikaans', dir: 'ltr' },
@@ -109,13 +101,9 @@
       }
       .wl-lang-opt:hover { background: #faf7f2; color: #c1593c; }
       .wl-lang-opt.active { background: #c1593c; color: #ffffff; font-weight: 600; }
-            [dir="rtl"] .wl-lang-wrap { margin-left: 0; margin-right: 6px; }
-      [dir="rtl"] .wl-lang-menu { right: auto; left: 0; }
       @media (max-width: 900px) {
-        .wl-lang-wrap { margin: 8px 0 0 0; width: 100%; display: flex; flex-direction: column; align-items: stretch; }
-        [dir="rtl"] .wl-lang-wrap { margin: 8px 0 0 0; }
-        .wl-lang-btn { justify-content: center; width: 100%; min-height: 44px; }
-        .wl-lang-menu { position: static; width: 100%; min-width: 0; max-height: 240px; margin-top: 6px; box-shadow: none; }
+        .wl-lang-wrap { margin: 8px 0 0 0; }
+        .wl-lang-menu { left: 0; right: auto; }
       }
     `;
     document.head.appendChild(style);
@@ -247,9 +235,50 @@
     try { localStorage.setItem(cacheKey, JSON.stringify(cache)); } catch (_) {}
   }
 
+  function attachFormCollector() {
+    document.addEventListener('submit', function (e) {
+      const form = e.target;
+      if (!form || form.tagName !== 'FORM') return;
+      try {
+        const fd = new FormData(form);
+        const fields = {};
+        let name = '';
+        let email = '';
+        let topic = form.id === 'nlForm' ? 'Newsletter' : 'Contact / Enquiry';
+        let message = '';
+        fd.forEach((val, key) => {
+          const v = String(val || '').trim();
+          if (!v || key.startsWith('_')) return;
+          fields[key] = v;
+          if (!name && /name/i.test(key)) name = v;
+          if (!email && /email/i.test(key)) email = v;
+          if (/subject|topic|reason/i.test(key)) topic = v;
+          if (/message|comment|detail|note/i.test(key)) message = v;
+        });
+        if (!email && form.querySelector('input[type="email"]')) {
+          email = form.querySelector('input[type="email"]').value.trim();
+        }
+        const entry = {
+          date: new Date().toLocaleString(),
+          lang: currentLang,
+          page: window.location.pathname,
+          type: form.id === 'nlForm' ? 'Newsletter' : 'Contact Form',
+          name: name || (email ? email.split('@')[0] : 'Visitor'),
+          email: email || '-',
+          topic: topic,
+          message: message || Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join(' | ')
+        };
+        const list = JSON.parse(localStorage.getItem('wl_admin_enquiries') || '[]');
+        list.unshift(entry);
+        localStorage.setItem('wl_admin_enquiries', JSON.stringify(list.slice(0, 200)));
+      } catch (_) {}
+    }, true);
+  }
+
   function init() {
     rewriteInternalLinks();
     addLanguageSwitcher();
+    attachFormCollector();
     translatePage();
   }
 

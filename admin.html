@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>WanderLust Private Studio — Forms, Pages &amp; Keywords</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Outfit', system-ui, sans-serif; background: #faf7f2; color: #0f0b07; line-height: 1.5; }
+    .lock-screen {
+      position: fixed; inset: 0; z-index: 999; background: #0f0b07; color: #faf7f2;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lock-card {
+      background: #1c1611; border: 1px solid rgba(212,168,83,0.28); border-radius: 20px;
+      padding: 34px 28px; width: 100%; max-width: 380px; text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .lock-card h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 700; margin-bottom: 6px; color: #fff; }
+    .lock-card p { font-size: 13px; color: #a89984; margin-bottom: 18px; }
+    .lock-card input {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #3c3024;
+      background: #0f0b07; color: #fff; font-size: 16px; text-align: center; margin-bottom: 12px;
+    }
+    .btn {
+      background: #c1593c; color: #fff; border: none; border-radius: 10px;
+      padding: 10px 18px; font-size: 13.5px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { background: #a84530; }
+    .btn-ghost { background: #fff; color: #0f0b07; border: 1px solid #e5ddd2; }
+    .btn-ghost:hover { background: #f0e8da; }
+
+    .topbar {
+      background: #0f0b07; color: #fff; padding: 14px 24px; display: flex;
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .topbar-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+    .topbar-badge { font-size: 11px; background: rgba(193,89,60,0.24); color: #f6b29f; padding: 3px 10px; border-radius: 999px; font-weight: 700; }
+
+    .wrap { max-width: 1320px; margin: 24px auto; padding: 0 20px; }
+    .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 22px; }
+    .stat { background: #fff; border: 1px solid #e5ddd2; border-radius: 14px; padding: 16px 18px; }
+    .stat small { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #7a6d5e; letter-spacing: 0.06em; }
+    .stat strong { display: block; font-size: 26px; font-weight: 800; color: #0f0b07; margin-top: 4px; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab {
+      padding: 9px 16px; border-radius: 999px; border: 1px solid #e5ddd2; background: #fff;
+      font-weight: 700; font-size: 13px; color: #4b3f35; cursor: pointer;
+    }
+    .tab.active { background: #c1593c; border-color: #c1593c; color: #fff; }
+
+    .panel { display: none; background: #fff; border: 1px solid #e5ddd2; border-radius: 16px; padding: 22px; box-shadow: 0 4px 18px rgba(15,11,7,0.04); }
+    .panel.active { display: block; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .search-in { padding: 9px 13px; border: 1px solid #d6cbbd; border-radius: 8px; font-size: 13.5px; min-width: 240px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #f0e8da; vertical-align: top; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #7a6d5e; background: #faf7f2; }
+    td a { color: #c1593c; font-weight: 600; text-decoration: none; word-break: break-all; }
+    td a:hover { text-decoration: underline; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #faf0ec; color: #c1593c; }
+    .kw-form { display: grid; grid-template-columns: 1.5fr 1.2fr 1fr auto; gap: 10px; margin-bottom: 18px; }
+    .kw-form input, .kw-form select { padding: 9px 12px; border: 1px solid #d6cbbd; border-radius: 8px; font-size: 13px; }
+    .seo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .seo-card { background: #faf7f2; border: 1px solid #e5ddd2; border-radius: 12px; padding: 16px; }
+    .seo-card h3 { font-size: 15px; margin-bottom: 6px; }
+    .seo-card p { font-size: 13px; color: #5a5048; margin-bottom: 10px; }
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .kw-form, .seo-grid { grid-template-columns: 1fr; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lock-screen" id="lock-screen">
+    <div class="lock-card">
+      <h1>WanderLust Studio</h1>
+      <p>Owner-only workspace — enter your private passcode.</p>
+      <input type="password" id="pin-input" placeholder="Enter private passcode" autocomplete="off">
+      <button type="button" class="btn" id="pin-btn" style="width:100%;justify-content:center">Unlock Panel</button>
+      <div id="pin-err" style="color:#f87171;font-size:12.5px;margin-top:10px;display:none">Incorrect passcode</div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span>Wander<em style="color:#d4a853;font-style:italic">Lust</em> Studio</span>
+      <span class="topbar-badge">NoIndex · Owner Only</span>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a href="https://wanderlustblog.github.io/" target="_blank" rel="noopener" class="btn">View Live Site →</a>
+      <button type="button" class="btn btn-ghost" id="lock-btn">Lock</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="stats">
+      <div class="stat"><small>English Pages</small><strong id="st-pages">0</strong></div>
+      <div class="stat"><small>Total Multilingual URLs</small><strong id="st-total">0</strong></div>
+      <div class="stat"><small>Form &amp; Newsletter Leads</small><strong id="st-enq">0</strong></div>
+      <div class="stat"><small>Keywords Tracked</small><strong id="st-kw">0</strong></div>
+      <div class="stat"><small>Languages Active</small><strong>12</strong></div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab active" data-tab="enquiries">Form Details &amp; Leads</button>
+      <button type="button" class="tab" data-tab="pages">All Live Pages</button>
+      <button type="button" class="tab" data-tab="keywords">Keywords &amp; Target URLs</button>
+      <button type="button" class="tab" data-tab="seo">SEO &amp; Sitemap Tools</button>
+    </div>
+
+    <!-- TAB 1: FORM ENQUIRIES -->
+    <section class="panel active" id="tab-enquiries">
+      <div class="toolbar">
+        <div>
+          <h2>Collected Form Details &amp; Newsletter Subscribers</h2>
+          <p style="font-size:13px;color:#7a6d5e">Every Contact form &amp; Newsletter submission is emailed to <strong>wander.lustblog@outlook.com</strong> via FormSubmit and also logged here.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input type="search" id="enq-search" class="search-in" placeholder="Search name, email, message...">
+          <button type="button" id="export-enq" class="btn btn-ghost">Export CSV</button>
+          <button type="button" id="clear-enq" class="btn btn-ghost">Clear Local Log</button>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>Date</th><th>Type</th><th>Lang</th><th>Name</th><th>Email</th><th>Topic</th><th>Message / Details</th></tr></thead>
+        <tbody id="enq-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- TAB 2: ALL LIVE PAGES -->
+    <section class="panel" id="tab-pages">
+      <div class="toolbar">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <input type="search" id="page-search" class="search-in" placeholder="Search all pages &amp; posts...">
+          <select id="page-type" class="search-in" style="min-width:150px">
+            <option value="all">All Types</option>
+            <option value="blog">Blog Posts</option>
+            <option value="visa">Visa Guides</option>
+            <option value="core">Core Pages</option>
+          </select>
+          <select id="page-lang" class="search-in" style="min-width:170px">
+            <option value="">English (en)</option>
+            <option value="es/">Spanish (es)</option>
+            <option value="fr/">French (fr)</option>
+            <option value="de/">German (de)</option>
+            <option value="pt/">Portuguese (pt)</option>
+            <option value="ar/">Arabic (ar)</option>
+            <option value="ru/">Russian (ru)</option>
+            <option value="bn/">Bengali (bn)</option>
+            <option value="tr/">Turkish (tr)</option>
+            <option value="af/">Afrikaans (af)</option>
+            <option value="ro/">Romanian (ro)</option>
+            <option value="ms/">Malay (ms)</option>
+          </select>
+        </div>
+        <span style="font-size:12.5px;color:#7a6d5e">Click any URL to open the live page.</span>
+      </div>
+      <table>
+        <thead><tr><th>Page Title</th><th>Category</th><th>Live URL</th></tr></thead>
+        <tbody id="pages-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- TAB 3: KEYWORDS -->
+    <section class="panel" id="tab-keywords">
+      <div class="toolbar">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <input type="search" id="kw-search" class="search-in" placeholder="Filter keywords or URLs...">
+          <select id="kw-status" class="search-in" style="min-width:150px">
+            <option value="all">All Status</option>
+            <option value="Published">Published</option>
+            <option value="Planned 2027">Planned 2027</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-ghost" id="export-kw">Export CSV</button>
+      </div>
+      <form class="kw-form" id="kw-form">
+        <input type="text" id="kw-text" placeholder="Long-tail keyword (e.g. best hidden beaches in albania 2027)" required>
+        <input type="text" id="kw-url" placeholder="Target URL (e.g. blog/albania-hidden-beaches-2027.html)" required>
+        <input type="text" id="kw-cat" placeholder="Region / Category (e.g. Europe)">
+        <button type="submit" class="btn">+ Add Keyword</button>
+      </form>
+      <table>
+        <thead><tr><th>Region</th><th>Keyword</th><th>Live Blog URL</th><th>Status</th></tr></thead>
+        <tbody id="kw-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- TAB 4: SEO & SITEMAP -->
+    <section class="panel" id="tab-seo">
+      <h2 style="margin-bottom:14px">SEO, Hreflang &amp; Automation Files</h2>
+      <div class="seo-grid">
+        <div class="seo-card">
+          <h3>XML Sitemap (12 Languages)</h3>
+          <p>Includes all English &amp; 11 translated language URLs with reciprocal <code>xhtml:link hreflang</code> tags.</p>
+          <a href="https://wanderlustblog.github.io/sitemap.xml" target="_blank" rel="noopener" class="btn">Open sitemap.xml →</a>
+        </div>
+        <div class="seo-card">
+          <h3>LLMs &amp; AI Visibility</h3>
+          <p>Structured index for ChatGPT, Perplexity, and AI search crawlers.</p>
+          <a href="https://wanderlustblog.github.io/llms.txt" target="_blank" rel="noopener" class="btn">Open llms.txt →</a>
+        </div>
+        <div class="seo-card">
+          <h3>Robots &amp; HTML Sitemap</h3>
+          <p>Crawl directives and human-readable sitemap directory.</p>
+          <a href="https://wanderlustblog.github.io/robots.txt" target="_blank" rel="noopener" class="btn btn-ghost">robots.txt</a>
+          <a href="https://wanderlustblog.github.io/sidemap.html" target="_blank" rel="noopener" class="btn btn-ghost">sidemap.html</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const BASE = 'https://wanderlustblog.github.io/';
+    const PASS_HASH = 'dec752e3e8e7bf9b6553a14ead285c41e1bb770ca43bff2242afc68238dfeb81';
+    const lockScreen = document.getElementById('lock-screen');
+
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    if (sessionStorage.getItem('wl_admin_unlocked') === '1') {
+      lockScreen.style.display = 'none';
+    }
+    document.getElementById('pin-btn').addEventListener('click', async () => {
+      const val = document.getElementById('pin-input').value.trim();
+      const h = await sha256(val);
+      if (h === PASS_HASH) {
+        sessionStorage.setItem('wl_admin_unlocked', '1');
+        lockScreen.style.display = 'none';
+      } else {
+        document.getElementById('pin-err').style.display = 'block';
+      }
+    });
+    document.getElementById('pin-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('pin-btn').click();
+    });
+    document.getElementById('lock-btn').addEventListener('click', () => {
+      sessionStorage.removeItem('wl_admin_unlocked');
+      location.reload();
+    });
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Enquiries
+    function getEnquiries() {
+      try { return JSON.parse(localStorage.getItem('wl_admin_enquiries') || '[]'); } catch (_) { return []; }
+    }
+    function renderEnquiries() {
+      const all = getEnquiries();
+      document.getElementById('st-enq').textContent = String(all.length);
+      const q = (document.getElementById('enq-search').value || '').toLowerCase();
+      const filtered = all.filter(e =>
+        !q || JSON.stringify(e).toLowerCase().includes(q)
+      );
+      document.getElementById('enq-tbody').innerHTML = filtered.length ? filtered.map(e => `
+        <tr>
+          <td>${e.date || ''}</td>
+          <td><span class="pill">${e.type || 'Form'}</span></td>
+          <td>${(e.lang || 'en').toUpperCase()}</td>
+          <td><strong>${e.name || '-'}</strong></td>
+          <td>${e.email || '-'}</td>
+          <td>${e.topic || '-'}</td>
+          <td>${e.message || '-'}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="7" style="color:#7a6d5e">No form submissions captured in this browser yet. Visitor submissions from Contact &amp; Newsletter forms also arrive directly in wander.lustblog@outlook.com.</td></tr>';
+    }
+    document.getElementById('enq-search').addEventListener('input', renderEnquiries);
+    document.getElementById('clear-enq').addEventListener('click', () => {
+      localStorage.removeItem('wl_admin_enquiries');
+      renderEnquiries();
+    });
+    document.getElementById('export-enq').addEventListener('click', () => {
+      const rows = [['Date', 'Type', 'Lang', 'Name', 'Email', 'Topic', 'Message']].concat(
+        getEnquiries().map(e => [e.date, e.type, e.lang, e.name, e.email, e.topic, e.message])
+      );
+      const csv = rows.map(r => r.map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'wanderlust-form-leads.csv';
+      a.click();
+    });
+
+    // Pages manifest
+    let allPages = [];
+    fetch('pages-manifest.json').then(r => r.json()).then(data => {
+      allPages = Array.isArray(data) ? data : [];
+      document.getElementById('st-pages').textContent = String(allPages.length);
+      document.getElementById('st-total').textContent = String(allPages.length * 12);
+      renderPages();
+    }).catch(() => {});
+
+    function renderPages() {
+      const q = (document.getElementById('page-search').value || '').toLowerCase();
+      const t = document.getElementById('page-type').value;
+      const lp = document.getElementById('page-lang').value;
+      const filtered = allPages.filter(p => {
+        const mQ = !q || p.title.toLowerCase().includes(q) || p.url.toLowerCase().includes(q);
+        const mT = t === 'all' || (p.type || '') === t;
+        return mQ && mT;
+      });
+      document.getElementById('pages-tbody').innerHTML = filtered.map(p => `
+        <tr>
+          <td><strong>${p.title}</strong></td>
+          <td><span class="pill">${p.type || 'page'}</span></td>
+          <td><a href="${BASE}${lp}${p.url}" target="_blank" rel="noopener">${BASE}${lp}${p.url}</a></td>
+        </tr>
+      `).join('');
+    }
+    document.getElementById('page-search').addEventListener('input', renderPages);
+    document.getElementById('page-type').addEventListener('change', renderPages);
+    document.getElementById('page-lang').addEventListener('change', renderPages);
+
+    // Keywords
+    let baseKeywords = [];
+    fetch('keywords-2027.json').then(r => r.json()).then(data => {
+      baseKeywords = Array.isArray(data) ? data : [];
+      renderKeywords();
+    }).catch(() => renderKeywords());
+
+    function getKeywords() {
+      let custom = [];
+      try { custom = JSON.parse(localStorage.getItem('wl_admin_keywords_custom') || '[]'); } catch (_) {}
+      return custom.concat(baseKeywords);
+    }
+    function renderKeywords() {
+      const all = getKeywords();
+      document.getElementById('st-kw').textContent = String(all.length);
+      const q = (document.getElementById('kw-search').value || '').toLowerCase();
+      const st = document.getElementById('kw-status').value;
+      const filtered = all.filter(k => {
+        const mS = st === 'all' || (k.status || '') === st;
+        const mQ = !q || k.kw.toLowerCase().includes(q) || k.url.toLowerCase().includes(q) || (k.region || '').toLowerCase().includes(q);
+        return mS && mQ;
+      });
+      document.getElementById('kw-tbody').innerHTML = filtered.map(k => `
+        <tr>
+          <td><span class="pill">${k.region || 'Global'}</span></td>
+          <td><strong>${k.kw}</strong></td>
+          <td><a href="${BASE}${k.url}" target="_blank" rel="noopener">${BASE}${k.url}</a></td>
+          <td><span class="pill">${k.status || 'Planned 2027'}</span></td>
+        </tr>
+      `).join('');
+    }
+    document.getElementById('kw-search').addEventListener('input', renderKeywords);
+    document.getElementById('kw-status').addEventListener('change', renderKeywords);
+    document.getElementById('kw-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const kw = document.getElementById('kw-text').value.trim();
+      const url = document.getElementById('kw-url').value.trim().replace(/^\/+/, '');
+      const region = document.getElementById('kw-cat').value.trim() || 'Global';
+      let custom = [];
+      try { custom = JSON.parse(localStorage.getItem('wl_admin_keywords_custom') || '[]'); } catch (_) {}
+      custom.unshift({ region, kw, url, status: 'Planned 2027' });
+      localStorage.setItem('wl_admin_keywords_custom', JSON.stringify(custom));
+      e.target.reset();
+      renderKeywords();
+    });
+    document.getElementById('export-kw').addEventListener('click', () => {
+      const rows = [['Region', 'Keyword', 'URL', 'Status']].concat(
+        getKeywords().map(k => [k.region || 'Global', k.kw, BASE + k.url, k.status || 'Planned 2027'])
+      );
+      const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'wanderlust-keywords-2027.csv';
+      a.click();
+    });
+
+    renderEnquiries();
+  </script>
+</body>
+</html>
