@@ -1,5 +1,8 @@
 /* ── WANDERLUST BLOG I18N (12 LANGUAGES, INSTANT UI, PARALLEL FAST CACHE) ── */
 (function () {
+  if (window.__wlI18nLoaded) return;
+  window.__wlI18nLoaded = true;
+
   const LANGS = {
     en: { name: 'English', native: 'English', dir: 'ltr' },
     af: { name: 'Afrikaans', native: 'Afrikaans', dir: 'ltr' },
@@ -272,16 +275,22 @@
         list.unshift(entry);
         localStorage.setItem('wl_admin_enquiries', JSON.stringify(list.slice(0, 200)));
 
-        // Fast non-blocking submit + open thank-you.html in a new tab
-        if (form.id !== 'nlForm' && form.id !== 'contactForm') {
+        // Fast non-blocking submit + open ONE thank-you.html in a new tab, keep current page open
+        if (form.id !== 'nlForm') {
           e.preventDefault();
+          e.stopImmediatePropagation();
           if (!form.checkValidity()) { form.reportValidity(); return; }
+
+          const now = Date.now();
+          if (form._wlSubmitting && (now - form._wlSubmitting) < 2000) return;
+          form._wlSubmitting = now;
+
           const btn = form.querySelector('button[type="submit"]');
           const origBtnText = btn ? btn.textContent : '';
           try { sessionStorage.setItem('wl_name', name || ''); } catch (_) {}
 
           const tyUrl = toLangUrl('/thank-you.html', currentLang);
-          const win = window.open(tyUrl, '_blank', 'noopener');
+          window.open(tyUrl, '_blank', 'noopener');
 
           const payload = Object.assign({}, fields, {
             page: window.location.href,
@@ -303,9 +312,6 @@
             btn.disabled = false;
             btn.textContent = '✓ Sent!';
             setTimeout(() => { btn.textContent = origBtnText || 'Send Message'; }, 3500);
-          }
-          if (!win) {
-            setTimeout(() => { window.location.href = tyUrl; }, 150);
           }
         }
       } catch (_) {}
