@@ -304,6 +304,12 @@ def generate_robots_txt():
 # ---------------------------------------------------------------------------
 
 def main():
+    try:
+        import auto_i18n
+        auto_i18n.main()
+    except Exception as exc:
+        print(f"auto_i18n warning: {exc}")
+
     html_files = find_html_files()
     pages = []
     gtm_changed_files = []
