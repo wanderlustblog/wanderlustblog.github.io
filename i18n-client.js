@@ -79,10 +79,12 @@
   }
 
   function addLanguageSwitcher() {
+    const nav = document.querySelector('nav');
     const navList = document.querySelector('nav ul');
     const style = document.createElement('style');
     style.textContent = `
-      .wl-lang-wrap { position: relative; display: inline-flex; align-items: center; margin-left: 6px; }
+      nav .nav-logo { margin-right: auto; }
+      .wl-lang-wrap { position: relative; display: inline-flex; align-items: center; margin-left: 10px; flex-shrink: 0; }
       .wl-lang-btn {
         display: inline-flex; align-items: center; gap: 6px;
         background: #faf7f2; color: #0f0b07; border: 1px solid rgba(193,89,60,0.3);
@@ -91,7 +93,7 @@
       }
       .wl-lang-btn:hover { border-color: #c1593c; color: #c1593c; }
       .wl-lang-menu {
-        position: absolute; top: calc(100% + 6px); right: 0; min-width: 170px;
+        position: absolute; top: calc(100% + 6px); right: 0; left: auto; min-width: 170px;
         background: #ffffff; border: 1px solid #e5ddd2; border-radius: 10px;
         box-shadow: 0 12px 28px rgba(15,11,7,0.14); padding: 6px;
         display: none; z-index: 1200; max-height: 320px; overflow-y: auto;
@@ -105,8 +107,9 @@
       .wl-lang-opt:hover { background: #faf7f2; color: #c1593c; }
       .wl-lang-opt.active { background: #c1593c; color: #ffffff; font-weight: 600; }
       @media (max-width: 900px) {
-        .wl-lang-wrap { margin: 8px 0 0 0; }
-        .wl-lang-menu { left: 0; right: auto; }
+        .wl-lang-wrap { margin: 0 8px 0 0; }
+        .wl-lang-btn { padding: 4px 10px; font-size: 12px; }
+        .wl-lang-menu { right: 0; left: auto; }
       }
     `;
     document.head.appendChild(style);
@@ -145,10 +148,15 @@
       });
     });
 
-    if (navList) {
-      const li = document.createElement('li');
-      li.appendChild(wrap);
-      navList.appendChild(li);
+    if (nav) {
+      const toggleBtn = nav.querySelector('.nav-toggle, .menu-btn, #navToggle, #menuBtn');
+      if (toggleBtn) {
+        nav.insertBefore(wrap, toggleBtn);
+      } else if (navList && navList.parentNode === nav) {
+        nav.appendChild(wrap);
+      } else {
+        nav.appendChild(wrap);
+      }
     } else {
       wrap.style.cssText = 'position:fixed;top:14px;right:14px;z-index:1200;';
       document.body.appendChild(wrap);
