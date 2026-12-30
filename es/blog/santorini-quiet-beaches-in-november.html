@@ -262,6 +262,16 @@ html.js .panel{display:none}html.js .panel.active{display:block}
   .qf-table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 </style>
+<style id="wl-form-ux-fix">
+.contact-form input,.contact-form select,.contact-form textarea,#contactForm input,#contactForm select,#contactForm textarea{font-size:16px!important;min-height:48px;box-sizing:border-box}
+.contact-form textarea,#contactForm textarea{min-height:130px;line-height:1.5}
+.contact-form button[type="submit"],#contactForm button[type="submit"]{min-height:48px;width:100%;font-size:1rem!important;cursor:pointer;touch-action:manipulation}
+.contact-form button[type="submit"]:disabled,#contactForm button[type="submit"]:disabled{opacity:.7;cursor:wait}
+.wl-form-err{margin-top:.6rem;color:#b42318;font-size:.9rem;font-weight:500}
+@media(max-width:700px){
+  .contact-form,.row2,.frow{grid-template-columns:1fr!important}
+}
+</style>
 </head>
 <body>
 <script>document.documentElement.className+=' js';</script>
@@ -542,17 +552,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <input type="hidden" name="_subject" value="New enquiry from WanderLust Blog: Santorini Quiet Beaches in November"/>
       <input type="hidden" name="_template" value="table"/>
       <input type="hidden" name="_captcha" value="false"/>
-      <input type="hidden" name="_next" value="https://wanderlustblog.github.io/blog/santorini-quiet-beaches-in-november.html?sent=1#contact"/>
+      <input type="hidden" name="_next" value="https://wanderlustblog.github.io/es/thank-you.html"/>
       <input type="hidden" name="Blog post" value="Santorini Quiet Beaches in November: Weather, Swimming and What's Open"/>
       <input type="hidden" name="Page URL" value="https://wanderlustblog.github.io/blog/santorini-quiet-beaches-in-november.html"/>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"/>
-      <div><label for="cf-name">Full name *</label><input id="cf-name" type="text" name="name" required autocomplete="name"/></div>
-      <div><label for="cf-email">Email address *</label><input id="cf-email" type="email" name="email" required autocomplete="email"/></div>
-      <div><label for="cf-country">Country you travel from</label><input id="cf-country" type="text" name="country" autocomplete="country-name"/></div>
+      <div><label for="cf-name">Full name *</label><input id="cf-name" type="text" name="name" placeholder="Your full name" required autocomplete="name"/></div>
+      <div><label for="cf-email">Email address *</label><input id="cf-email" type="email" name="email" placeholder="you@example.com" inputmode="email" required autocomplete="email"/></div>
+      <div><label for="cf-country">Country you travel from</label><input id="cf-country" type="text" name="country" placeholder="e.g. India, USA, UK" autocomplete="country-name"/></div>
       <div><label for="cf-dates">Travel dates</label><input id="cf-dates" type="text" name="travel_dates" placeholder="e.g. 10-17 November"/></div>
       <div class="full"><label for="cf-topic">What do you need help with?</label>
         <select id="cf-topic" name="topic"><option>Santorini trip planning</option><option>Off-season travel question</option><option>Collaboration / partnership</option><option>Feedback on this article</option><option>Other</option></select></div>
-      <div class="full"><label for="cf-msg">Your message *</label><textarea id="cf-msg" name="message" required></textarea></div>
+      <div class="full"><label for="cf-msg">Your message *</label><textarea id="cf-msg" name="message" placeholder="Tell us your question or how we can help..." required></textarea></div>
       <div class="full"><button type="submit">Send Message</button><p class="form-note">Your details are emailed to WanderLust Blog and used only to reply to you.</p></div>
     </form>
   </section>
@@ -666,6 +676,41 @@ if(location.search.indexOf("sent=1")>-1){var o=document.getElementById("formOk")
         navUl.classList.remove('wl-open');
         btn.setAttribute('aria-expanded','false');
       }
+    });
+  });
+})();
+</script>
+<script id="wl-form-redirect-js">
+(function(){
+  document.querySelectorAll('form.contact-form').forEach(function(form){
+    if(form.dataset.wlBound)return;
+    form.dataset.wlBound='1';
+    var nextInput=form.querySelector('input[name="_next"]');
+    var thankYouUrl=nextInput?nextInput.value:'https://wanderlustblog.github.io/es/thank-you.html';
+    form.addEventListener('submit',function(e){
+      if(!form.checkValidity()){form.reportValidity();return;}
+      e.preventDefault();
+      var btn=form.querySelector('button[type="submit"]');
+      var oldTxt=btn?btn.textContent:'Send Message';
+      var err=form.querySelector('.wl-form-err');
+      if(err)err.remove();
+      if(btn){btn.disabled=true;btn.textContent='Sending…';}
+      var fd=new FormData(form);
+      fetch('https://formsubmit.co/ajax/wander.lustblog@outlook.com',{method:'POST',headers:{'Accept':'application/json'},body:fd})
+        .then(function(r){return r.json();})
+        .then(function(d){
+          if(d&&(d.success===true||d.success==='true')){
+            window.location.href=thankYouUrl;
+          }else{throw new Error('fail');}
+        })
+        .catch(function(){
+          if(btn){btn.disabled=false;btn.textContent=oldTxt;}
+          var p=document.createElement('p');
+          p.className='wl-form-err';
+          p.setAttribute('role','alert');
+          p.textContent='Could not send right now. Please try again or email wander.lustblog@outlook.com.';
+          form.appendChild(p);
+        });
     });
   });
 })();

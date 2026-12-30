@@ -522,6 +522,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         say("✓ You're in! Thanks for subscribing.", 'ok');
         form.reset();
         btn.textContent = 'Subscribed ✓';
+        setTimeout(function(){ window.location.href = 'https://wanderlustblog.github.io/af/thank-you.html'; }, 600);
       } else {
         throw new Error('fail');
       }

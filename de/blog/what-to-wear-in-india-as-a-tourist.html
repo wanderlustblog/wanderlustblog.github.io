@@ -229,6 +229,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="alternate" hreflang="tr" href="https://wanderlustblog.github.io/tr/blog/what-to-wear-in-india-as-a-tourist.html"/>
   <link rel="alternate" hreflang="ms" href="https://wanderlustblog.github.io/ms/blog/what-to-wear-in-india-as-a-tourist.html"/>
   <link rel="alternate" hreflang="x-default" href="https://wanderlustblog.github.io/blog/what-to-wear-in-india-as-a-tourist.html"/>
+<style id="wl-form-ux-fix">
+.contact-form input,.contact-form select,.contact-form textarea,#contactForm input,#contactForm select,#contactForm textarea{font-size:16px!important;min-height:48px;box-sizing:border-box}
+.contact-form textarea,#contactForm textarea{min-height:130px;line-height:1.5}
+.contact-form button[type="submit"],#contactForm button[type="submit"]{min-height:48px;width:100%;font-size:1rem!important;cursor:pointer;touch-action:manipulation}
+.contact-form button[type="submit"]:disabled,#contactForm button[type="submit"]:disabled{opacity:.7;cursor:wait}
+.wl-form-err{margin-top:.6rem;color:#b42318;font-size:.9rem;font-weight:500}
+@media(max-width:700px){
+  .contact-form,.row2,.frow{grid-template-columns:1fr!important}
+}
+</style>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -469,13 +479,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <input type="hidden" name="_subject" value="New message from WanderLust Blog — What to wear in India guide"/>
       <input type="hidden" name="_template" value="table"/>
       <input type="hidden" name="_captcha" value="false"/>
+      <input type="hidden" name="_next" value="https://wanderlustblog.github.io/de/thank-you.html"/>
       <input type="hidden" name="source_page" value="https://wanderlustblog.github.io/blog/what-to-wear-in-india-as-a-tourist.html"/>
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"/>
       <div class="row2">
-        <div class="field"><label for="cName">Your name</label><input id="cName" name="name" type="text" autocomplete="name" required/></div>
-        <div class="field"><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" autocomplete="email" inputmode="email" required/></div>
+        <div class="field"><label for="cName">Your name</label><input id="cName" name="name" type="text" placeholder="Your full name" autocomplete="name" required/></div>
+        <div class="field"><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required/></div>
       </div>
-      <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" name="message" required></textarea></div>
+      <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" name="message" placeholder="Tell us your question or how we can help..." required></textarea></div>
       <button type="submit" class="btn-send" id="sendBtn">Send message</button>
       <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
     </form>
@@ -544,7 +555,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     fetch('https://formsubmit.co/ajax/wander.lustblog@outlook.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
       .then(function(r){return r.json()})
       .then(function(d){
-        if(d.success==='true'||d.success===true){msg.className='form-msg ok';msg.textContent='Thanks — your message was sent. We\'ll reply by email.';f.reset()}
+        if(d.success==='true'||d.success===true){msg.className='form-msg ok';msg.textContent='Thanks — your message was sent. We\'ll reply by email.';f.reset();window.location.href='https://wanderlustblog.github.io/de/thank-you.html'}
         else{throw new Error('fail')}
       })
       .catch(function(){msg.className='form-msg err';msg.textContent='Message not sent. Please try again or email wander.lustblog@outlook.com directly.'})

@@ -156,6 +156,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .qf-table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 </style>
+<style id="wl-form-ux-fix">
+.contact-form input,.contact-form select,.contact-form textarea,#contactForm input,#contactForm select,#contactForm textarea{font-size:16px!important;min-height:48px;box-sizing:border-box}
+.contact-form textarea,#contactForm textarea{min-height:130px;line-height:1.5}
+.contact-form button[type="submit"],#contactForm button[type="submit"]{min-height:48px;width:100%;font-size:1rem!important;cursor:pointer;touch-action:manipulation}
+.contact-form button[type="submit"]:disabled,#contactForm button[type="submit"]:disabled{opacity:.7;cursor:wait}
+.wl-form-err{margin-top:.6rem;color:#b42318;font-size:.9rem;font-weight:500}
+@media(max-width:700px){
+  .contact-form,.row2,.frow{grid-template-columns:1fr!important}
+}
+</style>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -296,7 +306,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <input type="hidden" name="_subject" value="New enquiry from the Goa guide for Russian tourists"/>
       <input type="hidden" name="_template" value="table"/>
       <input type="hidden" name="_captcha" value="false"/>
-      <input type="hidden" name="_next" value="https://wanderlustblog.github.io/blog/goa-travel-guide-for-russian-tourists.html?sent=1#contact"/>
+      <input type="hidden" name="_next" value="https://wanderlustblog.github.io/bn/thank-you.html"/>
       <input type="hidden" name="Blog post" value="Goa Travel Guide for Russian Tourists"/>
       <input type="hidden" name="Page URL" value="https://wanderlustblog.github.io/blog/goa-travel-guide-for-russian-tourists.html"/>
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"/>
@@ -377,6 +387,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         navUl.classList.remove('wl-open');
         btn.setAttribute('aria-expanded','false');
       }
+    });
+  });
+})();
+</script>
+<script id="wl-form-redirect-js">
+(function(){
+  document.querySelectorAll('form.contact-form').forEach(function(form){
+    if(form.dataset.wlBound)return;
+    form.dataset.wlBound='1';
+    var nextInput=form.querySelector('input[name="_next"]');
+    var thankYouUrl=nextInput?nextInput.value:'https://wanderlustblog.github.io/bn/thank-you.html';
+    form.addEventListener('submit',function(e){
+      if(!form.checkValidity()){form.reportValidity();return;}
+      e.preventDefault();
+      var btn=form.querySelector('button[type="submit"]');
+      var oldTxt=btn?btn.textContent:'Send Message';
+      var err=form.querySelector('.wl-form-err');
+      if(err)err.remove();
+      if(btn){btn.disabled=true;btn.textContent='Sending…';}
+      var fd=new FormData(form);
+      fetch('https://formsubmit.co/ajax/wander.lustblog@outlook.com',{method:'POST',headers:{'Accept':'application/json'},body:fd})
+        .then(function(r){return r.json();})
+        .then(function(d){
+          if(d&&(d.success===true||d.success==='true')){
+            window.location.href=thankYouUrl;
+          }else{throw new Error('fail');}
+        })
+        .catch(function(){
+          if(btn){btn.disabled=false;btn.textContent=oldTxt;}
+          var p=document.createElement('p');
+          p.className='wl-form-err';
+          p.setAttribute('role','alert');
+          p.textContent='Could not send right now. Please try again or email wander.lustblog@outlook.com.';
+          form.appendChild(p);
+        });
     });
   });
 })();
