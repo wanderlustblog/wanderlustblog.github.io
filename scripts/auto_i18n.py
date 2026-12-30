@@ -191,6 +191,110 @@ def build_localized_html(en_html, rel, lc, tr_map, meta):
     return s
 
 
+def infer_blog_category(rel, title):
+    text = f"{rel} {title}".lower()
+    rules = [
+        ("india", "India", ("india", "ladakh", "goa", "jaipur", "rajasthan", "kerala", "andaman", "agatti", "aizawl", "haridwar", "char-dham", "varanasi", "mumbai", "delhi", "upi")),
+        ("europe", "Europe", ("europe", "paris", "france", "italy", "rome", "amalfi", "spain", "switzerland", "swiss", "austria", "hallstatt", "iceland", "greece", "albania", "belgrade", "faroe", "schengen", "norway")),
+        ("asia", "Asia", ("japan", "kyoto", "tokyo", "bali", "indonesia", "thailand", "vietnam", "bhutan", "saudi", "asian", "maldives", "sri-lanka", "georgia")),
+        ("africa", "Africa", ("africa", "morocco", "marrakech", "madagascar", "cape-town", "safari", "egypt", "kenya")),
+        ("americas", "Americas", ("usa", "america", "brazil", "mexico", "patagonia", "peru", "canada", "national-park")),
+        ("oceania", "Oceania", ("australia", "new-zealand", "fiji")),
+        ("visa", "Visa Guide", ("visa", "passport", "etias")),
+        ("business", "Business", ("advertise", "credit-card", "forex")),
+    ]
+    for cat, badge, words in rules:
+        if any(w in text for w in words):
+            return cat, badge
+    return "tips", "Travel Guide"
+
+
+def sync_blog_cards(en_files, en_cache):
+    import datetime
+    blog_index_path = os.path.join(REPO_ROOT, "blog.html")
+    if not os.path.exists(blog_index_path):
+        return
+    with open(blog_index_path, "r", encoding="utf-8") as f:
+        blog_html = f.read()
+
+    marker_m = re.search(r'(<div\s+class=["\']g3["\']\s+id=["\']postsGrid["\']\s*>)', blog_html, re.I)
+    if not marker_m:
+        return
+
+    new_cards = []
+    today_str = datetime.date.today().strftime("%b %d, %Y")
+    for rel in en_files:
+        if not rel.startswith("blog/"):
+            continue
+        if rel in blog_html:
+            continue
+        post_html = en_cache.get(rel, "")
+        t, d, h1 = extract_meta(post_html)
+        card_title = h1 or (t.split("|")[0].strip() if t else rel)
+        card_desc = d or "Read our latest travel guide and on-the-ground tips."
+        img_m = re.search(r'<meta\s+property=["\']og:image["\']\s+content=["\']([^"\']+)["\']', post_html, re.I)
+        if not img_m:
+            img_m = re.search(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', post_html, re.I)
+        img_url = img_m.group(1) if img_m else "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80"
+        words = len(re.sub(r"<[^>]+>", " ", post_html).split())
+        mins = max(3, min(18, round(words / 220)))
+        cat, badge = infer_blog_category(rel, card_title)
+
+        card = (
+            f'\n    <article class="pcard" data-cat="{cat}" itemscope itemtype="https://schema.org/BlogPosting">\n'
+            f'  <a href="{rel}">\n'
+            f'    <div class="pcard-img">\n'
+            f'      <img src="{html_lib.escape(img_url, quote=True)}" alt="{html_lib.escape(card_title, quote=True)}" loading="lazy" decoding="async" itemprop="image"/>\n'
+            f'      <span class="cat-badge">{badge}</span>\n'
+            f'    </div>\n'
+            f'    <div class="pcard-body">\n'
+            f'      <h3 itemprop="headline">{html_lib.escape(card_title, quote=False)}</h3>\n'
+            f'      <p>{html_lib.escape(card_desc, quote=False)}</p>\n'
+            f'      <div class="pmeta"><span itemprop="datePublished">{today_str}</span><span class="dot"></span><span>{mins} min</span></div>\n'
+            f'    </div>\n'
+            f'  </a>\n'
+            f'</article>'
+        )
+        new_cards.append(card)
+
+    if not new_cards:
+        return
+
+    cards_block = "".join(new_cards)
+    idx = marker_m.end()
+    updated_blog = blog_html[:idx] + cards_block + blog_html[idx:]
+    with open(blog_index_path, "w", encoding="utf-8") as f:
+        f.write(updated_blog)
+    en_cache["blog.html"] = updated_blog
+    print(f"Auto-added {len(new_cards)} new blog card(s) to blog.html.")
+
+    # Sync new cards into all 11 localized blog.html files
+    for lc in LANGS:
+        loc_blog_path = os.path.join(REPO_ROOT, lc, "blog.html")
+        if not os.path.exists(loc_blog_path):
+            continue
+        with open(loc_blog_path, "r", encoding="utf-8") as f:
+            loc_html = f.read()
+        lm = re.search(r'(<div\s+class=["\']g3["\']\s+id=["\']postsGrid["\']\s*>)', loc_html, re.I)
+        if not lm:
+            continue
+        loc_cards = re.sub(r'href="(blog/[^"]+)"', rf'href="/{lc}/\1"', cards_block)
+        loc_html = loc_html[:lm.end()] + loc_cards + loc_html[lm.end():]
+        with open(loc_blog_path, "w", encoding="utf-8") as f:
+            f.write(loc_html)
+
+
+def sync_pages_manifest(en_files, en_cache):
+    manifest_path = os.path.join(REPO_ROOT, "pages-manifest.json")
+    pages = []
+    for rel in en_files:
+        t, _d, _h1 = extract_meta(en_cache.get(rel, ""))
+        ptype = "blog" if rel.startswith("blog/") else ("visa" if rel.startswith("visa/") else "core")
+        pages.append({"url": "" if rel == "index.html" else rel, "title": t or rel, "type": ptype})
+    with open(manifest_path, "w", encoding="utf-8") as f:
+        json.dump(pages, f, ensure_ascii=False, separators=(",", ":"))
+
+
 def main():
     en_files = find_english_html_files()
     missing_jobs = []
@@ -211,6 +315,9 @@ def main():
             loc_fp = os.path.join(REPO_ROOT, lc, rel.replace("/", os.sep))
             if not os.path.exists(loc_fp):
                 missing_jobs.append((rel, lc, loc_fp))
+
+    sync_blog_cards(en_files, en_cache)
+    sync_pages_manifest(en_files, en_cache)
 
     if not missing_jobs:
         print("All localized pages are up to date.")
