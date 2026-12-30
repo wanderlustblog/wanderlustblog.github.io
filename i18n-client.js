@@ -275,9 +275,170 @@
     }, true);
   }
 
+  function injectUniversalContactForm() {
+    if (document.getElementById('contactForm') || document.getElementById('wl-quick-contact')) return;
+    if (/thank-you\.html/i.test(window.location.pathname)) return;
+    const footer = document.querySelector('footer');
+    if (!footer || !footer.parentNode) return;
+
+    const style = document.createElement('style');
+    style.textContent = `
+      .wl-qc-wrap {
+        max-width: 920px; margin: 3.5rem auto 2.5rem; padding: 2.2rem 2rem;
+        background: #ffffff; border: 1px solid rgba(193,89,60,0.22);
+        border-radius: 16px; box-shadow: 0 12px 34px rgba(15,11,7,0.06);
+        font-family: 'Outfit', system-ui, sans-serif;
+      }
+      .wl-qc-head { text-align: center; margin-bottom: 1.5rem; }
+      .wl-qc-eyebrow {
+        font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase;
+        color: #c1593c; font-weight: 700; margin-bottom: 0.4rem;
+      }
+      .wl-qc-head h2 {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(1.7rem, 3vw, 2.3rem); color: #0f0b07; margin-bottom: 0.4rem;
+      }
+      .wl-qc-head p { font-size: 0.94rem; color: #7a6d5e; }
+      .wl-qc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+      .wl-qc-field { display: flex; flex-direction: column; gap: 5px; }
+      .wl-qc-field label { font-size: 0.8rem; font-weight: 600; color: #4b3f35; }
+      .wl-qc-field input, .wl-qc-field textarea, .wl-qc-field select {
+        width: 100%; padding: 0.75rem 0.95rem; border: 1px solid #d6cbbd;
+        border-radius: 8px; font-family: inherit; font-size: 0.92rem;
+        background: #faf7f2; color: #0f0b07; outline: none; transition: border-color 0.2s, background 0.2s;
+      }
+      .wl-qc-field input:focus, .wl-qc-field textarea:focus, .wl-qc-field select:focus {
+        border-color: #c1593c; background: #ffffff;
+      }
+      .wl-qc-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+      .wl-qc-btn {
+        background: #c1593c; color: #ffffff; border: none; border-radius: 8px;
+        padding: 0.85rem 2rem; font-size: 0.95rem; font-weight: 700;
+        cursor: pointer; font-family: inherit; transition: background 0.2s, transform 0.15s;
+      }
+      .wl-qc-btn:hover { background: #a84530; transform: translateY(-1px); }
+      .wl-qc-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+      .wl-qc-msg { font-size: 0.9rem; font-weight: 600; }
+      .wl-qc-msg.ok { color: #15803d; }
+      .wl-qc-msg.err { color: #b91c1c; }
+      .wl-qc-fab {
+        position: fixed; right: 18px; bottom: 18px; z-index: 950;
+        background: #c1593c; color: #ffffff; border: 2px solid #ffffff;
+        border-radius: 999px; padding: 10px 18px; font-family: 'Outfit', sans-serif;
+        font-size: 13.5px; font-weight: 700; cursor: pointer;
+        box-shadow: 0 8px 24px rgba(193,89,60,0.35);
+      }
+      .wl-qc-fab:hover { background: #a84530; }
+      @media (max-width: 700px) {
+        .wl-qc-wrap { margin: 2rem 1rem; padding: 1.5rem 1.2rem; }
+        .wl-qc-grid { grid-template-columns: 1fr; }
+      }
+    `;
+    document.head.appendChild(style);
+
+    const sec = document.createElement('section');
+    sec.id = 'wl-quick-contact';
+    sec.className = 'wl-qc-wrap';
+    sec.innerHTML = `
+      <div class="wl-qc-head">
+        <div class="wl-qc-eyebrow">Quick Enquiry</div>
+        <h2>Have a Question or Story Idea?</h2>
+        <p>Send us a quick message from any page — we reply within 48 hours.</p>
+      </div>
+      <form id="wlQuickForm">
+        <div class="wl-qc-grid">
+          <div class="wl-qc-field">
+            <label for="wlq-name">Your Name *</label>
+            <input id="wlq-name" name="name" type="text" placeholder="e.g. Aarav Sharma" required>
+          </div>
+          <div class="wl-qc-field">
+            <label for="wlq-email">Email Address *</label>
+            <input id="wlq-email" name="email" type="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="wl-qc-field" style="margin-bottom:1rem">
+          <label for="wlq-topic">Topic</label>
+          <select id="wlq-topic" name="topic">
+            <option value="Travel Question">Travel Question / Itinerary Help</option>
+            <option value="Visa Guide Question">Visa &amp; Entry Question</option>
+            <option value="Collaboration / Partnership">Collaboration / Partnership</option>
+            <option value="General Feedback">General Feedback</option>
+          </select>
+        </div>
+        <div class="wl-qc-field">
+          <label for="wlq-msg">Message *</label>
+          <textarea id="wlq-msg" name="message" rows="3" placeholder="Tell us your destination, travel month, or question..." required></textarea>
+        </div>
+        <div class="wl-qc-actions">
+          <button type="submit" class="wl-qc-btn" id="wlq-btn">Send Message →</button>
+          <span class="wl-qc-msg" id="wlq-status" aria-live="polite"></span>
+        </div>
+      </form>
+    `;
+    footer.parentNode.insertBefore(sec, footer);
+
+    const fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'wl-qc-fab';
+    fab.textContent = '✉ Quick Contact';
+    fab.addEventListener('click', () => {
+      sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const inp = document.getElementById('wlq-name');
+      if (inp) setTimeout(() => inp.focus(), 450);
+    });
+    document.body.appendChild(fab);
+
+    const qForm = document.getElementById('wlQuickForm');
+    const qBtn = document.getElementById('wlq-btn');
+    const qStatus = document.getElementById('wlq-status');
+    qForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      qBtn.disabled = true;
+      qBtn.textContent = 'Sending...';
+      qStatus.textContent = '';
+      qStatus.className = 'wl-qc-msg';
+
+      const payload = {
+        name: document.getElementById('wlq-name').value.trim(),
+        email: document.getElementById('wlq-email').value.trim(),
+        topic: document.getElementById('wlq-topic').value,
+        message: document.getElementById('wlq-msg').value.trim(),
+        page: window.location.href,
+        _subject: 'New Quick Contact (' + currentLang.toUpperCase() + ') — WanderLust Blog',
+        _captcha: 'false',
+        _template: 'table'
+      };
+
+      fetch('https://formsubmit.co/ajax/wander.lustblog@outlook.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(r => r.json())
+        .then(res => {
+          if (res && (res.success === true || res.success === 'true')) {
+            qStatus.textContent = '✓ Message sent! We will reply shortly.';
+            qStatus.className = 'wl-qc-msg ok';
+            qForm.reset();
+          } else {
+            throw new Error('fail');
+          }
+        })
+        .catch(() => {
+          qStatus.textContent = 'Could not send right now. Please email wander.lustblog@outlook.com.';
+          qStatus.className = 'wl-qc-msg err';
+        })
+        .finally(() => {
+          qBtn.disabled = false;
+          qBtn.textContent = 'Send Message →';
+        });
+    });
+  }
+
   function init() {
     rewriteInternalLinks();
     addLanguageSwitcher();
+    injectUniversalContactForm();
     attachFormCollector();
     translatePage();
   }
