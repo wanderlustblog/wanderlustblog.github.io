@@ -5,7 +5,6 @@
 ## Main Pages
 
 - [About WanderLust Blog — Our Story & Travel Philosophy](https://wanderlustblog.github.io/about.html): Meet Varun Lalwani, the writer behind WanderLust Blog. Learn our travel philosophy and the story behind 120+ countries, 340+ stories, and 85K readers worldwide.
-- [Admin Dashboard | WanderLust Blog](https://wanderlustblog.github.io/admin.html)
 - [Oor WanderLust Blog — Ons storie en reisfilosofie](https://wanderlustblog.github.io/af/about.html): Ontmoet Varun Lalwani, die skrywer agter WanderLust Blog. Leer ons reisfilosofie en die storie agter 120+ lande, 340+ stories en 85K lesers w&#234;reldwyd.
 - [Admin Dashboard | WanderLust Blog](https://wanderlustblog.github.io/af/admin.html)
 - [Reisgidse en stories van 100+ regte reise | WanderLust](https://wanderlustblog.github.io/af/blog.html): Regte reisgidse en eerlike stories van 24+ bestemmings - Ysland, Japan, Peru, Bali, Kenia, Noorwe&#235;, Madagaskar en meer. Reisplanne en wenke vir jou volgende reis.
