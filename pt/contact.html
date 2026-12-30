@@ -283,7 +283,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <input type="hidden" name="_subject" value="New message from WanderLust Blog contact form"/>
       <input type="hidden" name="_captcha" value="false"/>
       <input type="hidden" name="_template" value="table"/>
-      <input type="hidden" name="_next" value="https://wanderlustblog.github.io/pt/thank-you.html"/>
+      <input type="hidden" name="_next" value="https://wanderlustblog.github.io/thank-you.html"/>
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"/>
       <div class="frow">
         <div class="fg"><label for="fname">First Name</label><input type="text" id="fname" name="first_name" placeholder="Your first name" autocomplete="given-name" required/></div>
@@ -457,10 +457,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
     if(firstBad){ firstBad.focus(); return; }
 
-    /* sending animation */
-    sbtn.classList.add('loading');
-    sbtn.disabled = true;
-    btnText.textContent = 'Sending…';
+    /* instant background send + open thank-you.html in new tab */
+    try { sessionStorage.setItem('wl_name', (form.querySelector('[name="first_name"]').value || '').trim()); } catch(err){}
+    var pParts = window.location.pathname.split('/').filter(Boolean);
+    var langP = (pParts.length > 0 && /^(af|ar|bn|fr|de|pt|ro|ru|es|tr|ms)$/.test(pParts[0])) ? ('/' + pParts[0] + '/') : '/';
+    window.open(langP + 'thank-you.html', '_blank', 'noopener');
 
     var data = {};
     new FormData(form).forEach(function(v,k){ data[k] = v; });
@@ -468,21 +469,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     fetch('https://formsubmit.co/ajax/wander.lustblog@outlook.com', {
       method: 'POST',
       headers: {'Content-Type':'application/json','Accept':'application/json'},
-      body: JSON.stringify(data)
-    })
-    .then(function(r){ return r.json(); })
-    .then(function(res){
-      if(res && (res.success === true || res.success === 'true')){
-        try { sessionStorage.setItem('wl_name', (data.first_name || '').trim()); } catch(err){}
-        overlay.classList.add('show');
-        form.reset();
-        updateProgress();
-        setTimeout(function(){ window.location.href = 'https://wanderlustblog.github.io/pt/thank-you.html'; }, 2800);
-      } else {
-        showError();
-      }
-    })
-    .catch(showError);
+      body: JSON.stringify(data),
+      keepalive: true
+    }).catch(function(){});
+
+    overlay.classList.add('show');
+    form.reset();
+    updateProgress();
+    setTimeout(function(){ overlay.classList.remove('show'); }, 2200);
   });
 })();
 </script>

@@ -276,7 +276,7 @@
         localStorage.setItem('wl_admin_enquiries', JSON.stringify(list.slice(0, 200)));
 
         // Fast non-blocking submit + open ONE thank-you.html in a new tab, keep current page open
-        if (form.id !== 'nlForm') {
+        if (form.id !== 'nlForm' && form.id !== 'contactForm') {
           e.preventDefault();
           e.stopImmediatePropagation();
           if (!form.checkValidity()) { form.reportValidity(); return; }
