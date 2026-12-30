@@ -125,12 +125,13 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <input type="search" id="enq-search" class="search-in" placeholder="Search name, email, message...">
+          <button type="button" id="remove-spam-enq" class="btn btn-ghost">Remove Spam</button>
           <button type="button" id="export-enq" class="btn btn-ghost">Export CSV</button>
           <button type="button" id="clear-enq" class="btn btn-ghost">Clear Local Log</button>
         </div>
       </div>
       <table>
-        <thead><tr><th>Date</th><th>Type</th><th>Lang</th><th>Name</th><th>Email</th><th>Topic</th><th>Message / Details</th></tr></thead>
+        <thead><tr><th>Date</th><th>Type</th><th>Lang</th><th>Name</th><th>Email</th><th>Topic</th><th>Message / Details</th><th>Action</th></tr></thead>
         <tbody id="enq-tbody"></tbody>
       </table>
     </section>
@@ -261,14 +262,18 @@
     function getEnquiries() {
       try { return JSON.parse(localStorage.getItem('wl_admin_enquiries') || '[]'); } catch (_) { return []; }
     }
+    function isSpamEntry(e) {
+      const text = ((e.name || '') + ' ' + (e.email || '') + ' ' + (e.message || '')).toLowerCase();
+      return /(@example\.com|mailinator|tempmail|guerrillamail|yopmail|viagra|cialis|casino|crypto|bitcoin|whatsapp\.com\/|t\.me\/|https?:\/\/|seo service|backlink)/i.test(text);
+    }
     function renderEnquiries() {
       const all = getEnquiries();
       document.getElementById('st-enq').textContent = String(all.length);
       const q = (document.getElementById('enq-search').value || '').toLowerCase();
-      const filtered = all.filter(e =>
+      const filtered = all.map((e, idx) => ({ e, idx })).filter(({ e }) =>
         !q || JSON.stringify(e).toLowerCase().includes(q)
       );
-      document.getElementById('enq-tbody').innerHTML = filtered.length ? filtered.map(e => `
+      document.getElementById('enq-tbody').innerHTML = filtered.length ? filtered.map(({ e, idx }) => `
         <tr>
           <td>${e.date || ''}</td>
           <td><span class="pill">${e.type || 'Form'}</span></td>
@@ -277,9 +282,21 @@
           <td>${e.email || '-'}</td>
           <td>${e.topic || '-'}</td>
           <td>${e.message || '-'}</td>
+          <td><button type="button" class="btn btn-ghost" style="padding:4px 10px;font-size:12px;color:#b91c1c;border-color:#fecaca" onclick="deleteEnq(${idx})">Remove</button></td>
         </tr>
-      `).join('') : '<tr><td colspan="7" style="color:#7a6d5e">No form submissions captured in this browser yet. Visitor submissions from Contact &amp; Newsletter forms also arrive directly in wander.lustblog@outlook.com.</td></tr>';
+      `).join('') : '<tr><td colspan="8" style="color:#7a6d5e">No form submissions captured in this browser yet. Visitor submissions from Contact &amp; Newsletter forms also arrive directly in wander.lustblog@outlook.com.</td></tr>';
     }
+    window.deleteEnq = function (idx) {
+      const list = getEnquiries();
+      list.splice(idx, 1);
+      localStorage.setItem('wl_admin_enquiries', JSON.stringify(list));
+      renderEnquiries();
+    };
+    document.getElementById('remove-spam-enq').addEventListener('click', () => {
+      const cleaned = getEnquiries().filter(e => !isSpamEntry(e));
+      localStorage.setItem('wl_admin_enquiries', JSON.stringify(cleaned));
+      renderEnquiries();
+    });
     document.getElementById('enq-search').addEventListener('input', renderEnquiries);
     document.getElementById('clear-enq').addEventListener('click', () => {
       localStorage.removeItem('wl_admin_enquiries');
