@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TR9NWVPL');</script>
+<!-- End Google Tag Manager -->
+
+  <meta http-equiv="content-language" content="pt"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin/>
+  <link rel="dns-prefetch" href="https://translate.googleapis.com"/>
+  <link rel="canonical" href="https://wanderlustblog.github.io/pt/admin.html"/>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Painel de administração | Blog WanderLust</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --terra:#c1593c;--terra-dark:#a5482e;--deep:#0f0b07;--gold:#d4a853;
+      --cream:#faf7f2;--sand:#f0e8da;--card:#ffffff;--muted:#7a6d5e;
+      --border:rgba(15,11,7,.12);--ok:#166534;--ok-bg:#dcfce7;--warn:#92400e;--warn-bg:#fef3c7;
+    }
+    html,body{overflow-x:hidden;background:var(--cream);color:var(--deep);font-family:'Outfit',sans-serif;min-height:100vh}
+    a{color:var(--terra);text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    header{
+      background:var(--deep);color:var(--cream);padding:1rem 1.5rem;
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+      position:sticky;top:0;z-index:100;border-bottom:2px solid var(--terra);
+    }
+    .brand{display:flex;align-items:center;gap:10px;color:var(--cream);text-decoration:none}
+    .brand:hover{text-decoration:none}
+    .brand svg{width:34px;height:34px;flex-shrink:0}
+    .brand-title{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;line-height:1}
+    .brand-title em{color:var(--gold);font-style:normal}
+    .brand-sub{font-size:.7rem;letter-spacing:1.4px;text-transform:uppercase;color:#a89b8c;display:block;margin-top:2px}
+    .hdr-actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:6px;
+      padding:.6rem 1rem;border-radius:999px;font-family:'Outfit',sans-serif;
+      font-size:.86rem;font-weight:600;border:1px solid transparent;cursor:pointer;
+      min-height:40px;white-space:nowrap;transition:background .15s,border-color .15s,color .15s;
+    }
+    .btn-primary{background:var(--terra);color:#fff}
+    .btn-primary:hover{background:var(--terra-dark)}
+    .btn-ghost{background:transparent;color:var(--cream);border-color:rgba(255,255,255,.25)}
+    .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+    .btn-light{background:#fff;color:var(--deep);border-color:var(--border)}
+    .btn-light:hover{border-color:var(--terra);color:var(--terra)}
+    .btn-danger{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+    .btn-danger:hover{background:#fecaca}
+
+    main{max-width:1280px;margin:0 auto;padding:1.5rem 1.25rem 3.5rem}
+
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:1.5rem}
+    .kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.25rem}
+    .kpi-label{font-size:.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:600}
+    .kpi-val{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:700;color:var(--deep);line-height:1.15;margin-top:.25rem}
+    .kpi-sub{font-size:.78rem;color:var(--muted);margin-top:.2rem}
+
+    .tabs{display:flex;gap:.5rem;border-bottom:1px solid var(--border);margin-bottom:1.25rem;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .tab{
+      background:none;border:none;border-bottom:2px solid transparent;padding:.75rem 1rem;
+      font-family:'Outfit',sans-serif;font-size:.92rem;font-weight:600;color:var(--muted);
+      cursor:pointer;white-space:nowrap;min-height:44px;
+    }
+    .tab.active{color:var(--terra);border-bottom-color:var(--terra)}
+
+    .panel{display:none}
+    .panel.active{display:block}
+
+    .notice{
+      background:var(--warn-bg);color:var(--warn);border:1px solid #fde68a;border-radius:10px;
+      padding:.85rem 1rem;font-size:.86rem;line-height:1.5;margin-bottom:1rem;
+    }
+    .notice strong{color:#78350f}
+
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem;margin-bottom:1rem}
+    .controls{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin-bottom:1rem}
+    .controls input[type="search"],.controls input[type="text"],.controls input[type="url"],.controls select{
+      flex:1 1 180px;min-width:0;min-height:44px;padding:.55rem .85rem;
+      border:1px solid var(--border);border-radius:8px;font-family:'Outfit',sans-serif;
+      font-size:16px;background:var(--cream);color:var(--deep);
+    }
+    .controls select{flex:0 1 160px}
+    .controls label.chk{display:inline-flex;align-items:center;gap:.4rem;font-size:.86rem;font-weight:500;cursor:pointer;min-height:44px}
+
+    .tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:10px}
+    table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:640px}
+    th{text-align:left;background:var(--deep);color:var(--gold);padding:.7rem .8rem;font-size:.73rem;text-transform:uppercase;letter-spacing:.9px;font-weight:600;white-space:nowrap}
+    td{padding:.68rem .8rem;border-bottom:1px solid rgba(15,11,7,.07);vertical-align:top}
+    tr:last-child td{border-bottom:none}
+    tr:nth-child(even) td{background:rgba(240,232,218,.28)}
+    .pill{display:inline-block;padding:.18rem .55rem;border-radius:999px;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+    .pill-lang{background:var(--sand);color:var(--deep)}
+    .pill-blog{background:#e0f2fe;color:#075985}
+    .pill-visa{background:#f3e8ff;color:#6b21a8}
+    .pill-home{background:#fef3c7;color:#92400e}
+    .pill-core{background:#f1f5f9;color:#334155}
+    .pill-form{background:var(--ok-bg);color:var(--ok)}
+    .pill-no{background:#f1f5f9;color:#64748b}
+
+    .pager{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:.9rem;flex-wrap:wrap;font-size:.86rem;color:var(--muted)}
+    .pager-btns{display:flex;gap:.5rem;align-items:center}
+
+    .empty{text-align:center;padding:2.5rem 1rem;color:var(--muted);font-size:.92rem}
+    .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+    .field label{display:block;font-size:.78rem;font-weight:600;margin-bottom:.3rem;color:var(--deep)}
+    .field input,.field textarea,.field select{
+      width:100%;padding:.65rem .8rem;border:1px solid var(--border);border-radius:8px;
+      font-family:'Outfit',sans-serif;font-size:16px;background:var(--cream);color:var(--deep);min-height:44px;
+    }
+    .field textarea{min-height:90px;resize:vertical}
+    pre{
+      background:var(--deep);color:#f5efe6;padding:1rem;border-radius:10px;overflow-x:auto;
+      font-size:.8rem;line-height:1.5;margin-top:.75rem;
+    }
+    .status-msg{font-size:.85rem;margin-top:.6rem;font-weight:500}
+    .status-ok{color:var(--ok)}
+    .status-err{color:#b91c1c}
+
+    footer{text-align:center;padding:1.5rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border);margin-top:2rem}
+
+    @media(max-width:900px){
+      .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .field-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:520px){
+      header{padding:.85rem 1rem}
+      main{padding:1rem .85rem 2.5rem}
+      .kpis{gap:.65rem}
+      .kpi{padding:.85rem .9rem}
+      .kpi-val{font-size:1.7rem}
+    }
+  </style>
+  <link rel="alternate" hreflang="en" href="https://wanderlustblog.github.io/admin.html"/>
+  <link rel="alternate" hreflang="af" href="https://wanderlustblog.github.io/af/admin.html"/>
+  <link rel="alternate" hreflang="ar" href="https://wanderlustblog.github.io/ar/admin.html"/>
+  <link rel="alternate" hreflang="bn" href="https://wanderlustblog.github.io/bn/admin.html"/>
+  <link rel="alternate" hreflang="fr" href="https://wanderlustblog.github.io/fr/admin.html"/>
+  <link rel="alternate" hreflang="de" href="https://wanderlustblog.github.io/de/admin.html"/>
+  <link rel="alternate" hreflang="pt" href="https://wanderlustblog.github.io/pt/admin.html"/>
+  <link rel="alternate" hreflang="ro" href="https://wanderlustblog.github.io/ro/admin.html"/>
+  <link rel="alternate" hreflang="ru" href="https://wanderlustblog.github.io/ru/admin.html"/>
+  <link rel="alternate" hreflang="es" href="https://wanderlustblog.github.io/es/admin.html"/>
+  <link rel="alternate" hreflang="tr" href="https://wanderlustblog.github.io/tr/admin.html"/>
+  <link rel="alternate" hreflang="ms" href="https://wanderlustblog.github.io/ms/admin.html"/>
+  <link rel="alternate" hreflang="x-default" href="https://wanderlustblog.github.io/admin.html"/>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TR9NWVPL"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<header>
+  <a href="/pt/" class="brand notranslate" translate="no">
+    <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="19" cy="19" r="18.5" fill="#c1593c"/>
+      <path d="M8 24 Q12 13 19 21 Q26 29 30 15" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <circle cx="19" cy="9.5" r="3.2" fill="#d4a853"/>
+      <line x1="19" y1="12.7" x2="19" y2="21" stroke="#d4a853" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <span>
+      <span class="brand-title">Wander<em>Lust</em></span>
+      <span class="brand-sub">Admin Dashboard</span>
+    </span>
+  </a>
+  <div class="hdr-actions">
+    <a href="/pt/" class="btn btn-ghost">View Live Site</a>
+    <a href="mailto:wander.lustblog@outlook.com" class="btn btn-primary notranslate" translate="no">Inbox</a>
+  </div>
+</header>
+
+<main>
+  <section class="kpis" aria-label="Site metrics">
+    <div class="kpi">
+      <div class="kpi-label">Live Pages</div>
+      <div class="kpi-val" id="kpiTotal">—</div>
+      <div class="kpi-sub">Indexed across site</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Languages</div>
+      <div class="kpi-val" id="kpiLangs">12</div>
+      <div class="kpi-sub">en + 11 localized</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Pages With Forms</div>
+      <div class="kpi-val" id="kpiForms">—</div>
+      <div class="kpi-sub">Redirect to thank-you</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Form Entries Loaded</div>
+      <div class="kpi-val" id="kpiSubs">0</div>
+      <div class="kpi-sub" id="kpiSubSource">Local + connected sheet</div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Admin sections">
+    <button type="button" class="tab active" data-tab="pages" role="tab" aria-selected="true">All Live Pages</button>
+    <button type="button" class="tab" data-tab="forms" role="tab" aria-selected="false">Form Data</button>
+    <button type="button" class="tab" data-tab="connect" role="tab" aria-selected="false">Connect Cloud Sheet</button>
+  </nav>
+
+  <!-- TAB 1: ALL LIVE PAGES -->
+  <section id="tab-pages" class="panel active" role="tabpanel">
+    <div class="card">
+      <div class="controls">
+        <input type="search" id="pageSearch" placeholder="Search page title or URL (e.g. japan, visa, /ar/)..."/>
+        <select id="langFilter" aria-label="Filter by language">
+          <option value="">All languages</option>
+          <option value="en">EN (English)</option>
+          <option value="af">AF (Afrikaans)</option>
+          <option value="ar">AR (Arabic)</option>
+          <option value="bn">BN (Bengali)</option>
+          <option value="de">DE (German)</option>
+          <option value="es">ES (Spanish)</option>
+          <option value="fr">FR (French)</option>
+          <option value="ms">MS (Malay)</option>
+          <option value="pt">PT (Portuguese)</option>
+          <option value="ro">RO (Romanian)</option>
+          <option value="ru">RU (Russian)</option>
+          <option value="tr">TR (Turkish)</option>
+        </select>
+        <select id="catFilter" aria-label="Filter by category">
+          <option value="">All types</option>
+          <option value="home">Home</option>
+          <option value="blog">Blog</option>
+          <option value="visa">Visa</option>
+          <option value="core">Core</option>
+        </select>
+        <label class="chk"><input type="checkbox" id="formsOnly"/> Forms only</label>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>URL Path</th>
+              <th>Lang</th>
+              <th>Type</th>
+              <th>Form</th>
+            </tr>
+          </thead>
+          <tbody id="pagesBody">
+            <tr><td colspan="5" class="empty">Loading live pages index…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pager">
+        <span id="pageMeta">Showing 0 pages</span>
+        <div class="pager-btns">
+          <button type="button" class="btn btn-light" id="prevPage">← Prev</button>
+          <span id="pageNum">Page 1</span>
+          <button type="button" class="btn btn-light" id="nextPage">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: FORM DATA -->
+  <section id="tab-forms" class="panel" role="tabpanel">
+    <div class="notice">
+      <strong>Note on GitHub Pages (static hosting):</strong> All live visitor form submissions are currently emailed directly to
+      <strong class="notranslate" translate="no">wander.lustblog@outlook.com</strong> via FormSubmit.
+      To view submissions from <em>every</em> visitor right inside this table, connect a free Google Sheet endpoint in the
+      <strong>Connect Cloud Sheet</strong> tab. Entries saved below are stored locally in your browser (plus any connected sheet data).
+    </div>
+
+    <div class="card">
+      <div class="controls">
+        <input type="search" id="subSearch" placeholder="Search name, email, topic, message..."/>
+        <button type="button" class="btn btn-light" id="refreshSubsBtn">Refresh</button>
+        <button type="button" class="btn btn-primary" id="exportCsvBtn">Export CSV</button>
+        <button type="button" class="btn btn-danger" id="clearLocalBtn">Clear Local</button>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Topic / Source</th>
+              <th>Message</th>
+              <th>Origin</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="subsBody">
+            <tr><td colspan="7" class="empty">No entries loaded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.45rem;margin-bottom:.75rem">Add Manual / Test Entry</h2>
+      <form id="manualEntryForm">
+        <div class="field-grid">
+          <div class="field"><label for="mName">Name *</label><input id="mName" type="text" required placeholder="Full name"/></div>
+          <div class="field"><label for="mEmail">Email *</label><input id="mEmail" type="email" required placeholder="user@example.com"/></div>
+          <div class="field"><label for="mTopic">Topic / Page</label><input id="mTopic" type="text" placeholder="e.g. Trip planning"/></div>
+          <div class="field"><label for="mCountry">Country</label><input id="mCountry" type="text" placeholder="e.g. India"/></div>
+        </div>
+        <div class="field" style="margin-top:.85rem"><label for="mMsg">Message *</label><textarea id="mMsg" required placeholder="Message details..."></textarea></div>
+        <button type="submit" class="btn btn-primary" style="margin-top:.85rem">Save Entry</button>
+        <div id="manualStatus" class="status-msg" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- TAB 3: CONNECT CLOUD SHEET -->
+  <section id="tab-connect" class="panel" role="tabpanel">
+    <div class="card">
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.55rem;margin-bottom:.5rem">Connect a Free Google Sheet Backend</h2>
+      <p style="color:var(--muted);font-size:.9rem;line-height:1.6;margin-bottom:1rem">
+        Paste your Google Apps Script Web App URL (or any JSON endpoint returning an array of submission objects) below.
+        It is stored only in your browser's <code>localStorage</code> and never committed to the public repository.
+      </p>
+      <div class="controls">
+        <input type="url" id="endpointInput" placeholder="https://script.google.com/macros/s/.../exec"/>
+        <button type="button" class="btn btn-primary" id="saveEndpointBtn">Save &amp; Sync</button>
+        <button type="button" class="btn btn-light" id="clearEndpointBtn">Disconnect</button>
+      </div>
+      <div id="endpointStatus" class="status-msg" role="status"></div>
+
+      <h3 style="font-size:.95rem;margin-top:1.25rem">Sample Google Apps Script (Code.gs)</h3>
+      <pre><code>function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var d = e.parameter || JSON.parse(e.postData.contents || '{}');
+  sheet.appendRow([new Date(), d.name || '', d.email || '', d.topic || '', d.country || '', d.message || '', d['Page URL'] || '']);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}
+function doGet() {
+  var rows = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().getDataRange().getValues();
+  var out = rows.slice(1).map(function(r){ return { date: r[0], name: r[1], email: r[2], topic: r[3], country: r[4], message: r[5], source: r[6] }; });
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}</code></pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  WanderLust Blog Admin · Static dashboard powered by <code>pages-index.json</code> ·
+  <span class="notranslate" translate="no">wander.lustblog@outlook.com</span>
+</footer>
+
+<script>
+(function(){
+  const SITE_ORIGIN = 'https://wanderlustblog.github.io';
+  const SUBS_KEY = 'wl_admin_submissions_v1';
+  const EP_KEY = 'wl_admin_endpoint_v1';
+  const PAGE_SIZE = 50;
+
+  let allPages = [];
+  let filteredPages = [];
+  let curPage = 1;
+  let remoteSubs = [];
+
+  // Tabs
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Escape HTML helper
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  // Load pages-index.json
+  fetch('pages-index.json')
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(data => {
+      allPages = Array.isArray(data) ? data : [];
+      document.getElementById('kpiTotal').textContent = allPages.length.toLocaleString();
+      document.getElementById('kpiForms').textContent = allPages.filter(p => p.f).length.toLocaleString();
+      const langs = new Set(allPages.map(p => p.l));
+      document.getElementById('kpiLangs').textContent = langs.size;
+      applyPageFilters();
+    })
+    .catch(err => {
+      document.getElementById('pagesBody').innerHTML =
+        '<tr><td colspan="5" class="empty">Could not load pages-index.json (' + esc(err.message) + ').</td></tr>';
+    });
+
+  function applyPageFilters(){
+    const q = document.getElementById('pageSearch').value.trim().toLowerCase();
+    const lang = document.getElementById('langFilter').value;
+    const cat = document.getElementById('catFilter').value;
+    const formsOnly = document.getElementById('formsOnly').checked;
+
+    filteredPages = allPages.filter(p => {
+      if (lang && p.l !== lang) return false;
+      if (cat && p.c !== cat) return false;
+      if (formsOnly && !p.f) return false;
+      if (q && !(p.t.toLowerCase().includes(q) || p.u.toLowerCase().includes(q))) return false;
+      return true;
+    });
+    curPage = 1;
+    renderPages();
+  }
+
+  function renderPages(){
+    const total = filteredPages.length;
+    const maxPage = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (curPage > maxPage) curPage = maxPage;
+    const start = (curPage - 1) * PAGE_SIZE;
+    const slice = filteredPages.slice(start, start + PAGE_SIZE);
+
+    const tbody = document.getElementById('pagesBody');
+    if (!slice.length) {
+      tbody.innerHTML = '<tr><td colspan="5" class="empty">No pages match your filters.</td></tr>';
+    } else {
+      tbody.innerHTML = slice.map(p => `
+        <tr>
+          <td>${esc(p.t)}</td>
+          <td><a href="/pt/${esc(SITE_ORIGIN + p.u)}" target="_blank" rel="noopener">${esc(p.u)}</a></td>
+          <td><span class="pill pill-lang">${esc(p.l)}</span></td>
+          <td><span class="pill pill-${esc(p.c)}">${esc(p.c)}</span></td>
+          <td><span class="pill ${p.f ? 'pill-form' : 'pill-no'}">${p.f ? 'Yes' : 'No'}</span></td>
+        </tr>
+      `).join('');
+    }
+    document.getElementById('pageMeta').textContent =
+      total ? `Showing ${start + 1}–${Math.min(start + PAGE_SIZE, total)} of ${total.toLocaleString()} pages` : 'Showing 0 pages';
+    document.getElementById('pageNum').textContent = `Page ${curPage} / ${maxPage}`;
+    document.getElementById('prevPage').disabled = curPage <= 1;
+    document.getElementById('nextPage').disabled = curPage >= maxPage;
+  }
+
+  ['pageSearch','langFilter','catFilter','formsOnly'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener(id === 'pageSearch' ? 'input' : 'change', applyPageFilters);
+  });
+  document.getElementById('prevPage').addEventListener('click', () => { if (curPage > 1) { curPage--; renderPages(); } });
+  document.getElementById('nextPage').addEventListener('click', () => { curPage++; renderPages(); });
+
+  // Form submissions (Local + Optional Remote JSON endpoint)
+  function getLocalSubs(){
+    try { return JSON.parse(localStorage.getItem(SUBS_KEY) || '[]'); }
+    catch { return []; }
+  }
+  function setLocalSubs(arr){ localStorage.setItem(SUBS_KEY, JSON.stringify(arr)); }
+
+  function allSubs(){
+    const local = getLocalSubs().map((x, idx) => ({ ...x, _origin: 'Local', _idx: idx }));
+    const remote = remoteSubs.map(x => ({ ...x, _origin: 'Cloud', _idx: -1 }));
+    return [...remote, ...local].sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+  }
+
+  function renderSubs(){
+    const q = document.getElementById('subSearch').value.trim().toLowerCase();
+    const list = allSubs().filter(s => {
+      if (!q) return true;
+      return [s.name, s.email, s.topic, s.country, s.message, s.source].join(' ').toLowerCase().includes(q);
+    });
+    document.getElementById('kpiSubs').textContent = allSubs().length.toLocaleString();
+
+    const tbody = document.getElementById('subsBody');
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="7" class="empty">No form entries yet. Connect a Google Sheet in tab 3 or add a manual entry below.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = list.map(s => `
+      <tr>
+        <td style="white-space:nowrap">${esc(s.date ? new Date(s.date).toLocaleString() : '—')}</td>
+        <td>${esc(s.name || '—')}</td>
+        <td>${s.email ? `<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>` : '—'}</td>
+        <td>${esc(s.topic || '')}${s.source ? `<div style="font-size:.75rem;color:var(--muted)">${esc(s.source)}</div>` : ''}</td>
+        <td style="max-width:300px;white-space:pre-wrap">${esc(s.message || '—')}</td>
+        <td><span class="pill ${s._origin === 'Cloud' ? 'pill-form' : 'pill-lang'}">${esc(s._origin)}</span></td>
+        <td>${s._origin === 'Local' ? `<button type="button" class="btn btn-danger" style="min-height:32px;padding:.25rem .6rem;font-size:.75rem" data-del="${s._idx}">Delete</button>` : '—'}</td>
+      </tr>
+    `).join('');
+
+    tbody.querySelectorAll('button[data-del]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.del);
+        const arr = getLocalSubs();
+        arr.splice(idx, 1);
+        setLocalSubs(arr);
+        renderSubs();
+      });
+    });
+  }
+
+  function syncRemote(){
+    const ep = localStorage.getItem(EP_KEY) || '';
+    const statusEl = document.getElementById('endpointStatus');
+    document.getElementById('endpointInput').value = ep;
+    if (!ep) {
+      remoteSubs = [];
+      document.getElementById('kpiSubSource').textContent = 'Local storage only';
+      renderSubs();
+      return;
+    }
+    statusEl.className = 'status-msg';
+    statusEl.textContent = 'Syncing…';
+    fetch(ep)
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(data => {
+        remoteSubs = Array.isArray(data) ? data : (Array.isArray(data.data) ? data.data : []);
+        statusEl.className = 'status-msg status-ok';
+        statusEl.textContent = `Synced ${remoteSubs.length} entries from cloud endpoint.`;
+        document.getElementById('kpiSubSource').textContent = 'Cloud sheet + local';
+        renderSubs();
+      })
+      .catch(err => {
+        statusEl.className = 'status-msg status-err';
+        statusEl.textContent = 'Sync failed: ' + err.message;
+        renderSubs();
+      });
+  }
+
+  document.getElementById('subSearch').addEventListener('input', renderSubs);
+  document.getElementById('refreshSubsBtn').addEventListener('click', syncRemote);
+  document.getElementById('clearLocalBtn').addEventListener('click', () => {
+    if (confirm('Delete all locally stored test entries?')) {
+      setLocalSubs([]);
+      renderSubs();
+    }
+  });
+
+  document.getElementById('exportCsvBtn').addEventListener('click', () => {
+    const rows = allSubs();
+    if (!rows.length) { alert('No entries to export.'); return; }
+    const header = ['date','name','email','topic','country','message','source','origin'];
+    const csvCell = v => '"' + String(v == null ? '' : v).replace(/"/g,'""') + '"';
+    const csv = [header.join(',')].concat(rows.map(r => header.map(k => csvCell(k === 'origin' ? r._origin : r[k])).join(','))).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'wanderlust-form-submissions.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  document.getElementById('manualEntryForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const arr = getLocalSubs();
+    arr.push({
+      date: new Date().toISOString(),
+      name: document.getElementById('mName').value.trim(),
+      email: document.getElementById('mEmail').value.trim(),
+      topic: document.getElementById('mTopic').value.trim(),
+      country: document.getElementById('mCountry').value.trim(),
+      message: document.getElementById('mMsg').value.trim(),
+      source: 'Manual entry'
+    });
+    setLocalSubs(arr);
+    e.target.reset();
+    const st = document.getElementById('manualStatus');
+    st.className = 'status-msg status-ok';
+    st.textContent = 'Entry saved locally.';
+    renderSubs();
+  });
+
+  document.getElementById('saveEndpointBtn').addEventListener('click', () => {
+    const val = document.getElementById('endpointInput').value.trim();
+    localStorage.setItem(EP_KEY, val);
+    syncRemote();
+  });
+  document.getElementById('clearEndpointBtn').addEventListener('click', () => {
+    localStorage.removeItem(EP_KEY);
+    document.getElementById('endpointInput').value = '';
+    document.getElementById('endpointStatus').textContent = 'Disconnected.';
+    syncRemote();
+  });
+
+  syncRemote();
+})();
+</script>
+  <script src="/i18n-client.js" defer></script>
+</body>
+</html>
