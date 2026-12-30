@@ -175,17 +175,17 @@ def build_localized_html(en_html, rel, lc, tr_map, meta):
     t, d, h1 = meta
     if t and t in tr_map:
         tr_t = html_lib.escape(tr_map[t], quote=True)
-        s = re.sub(r"<title>.*?</title>", f"<title>{tr_t}</title>", s, count=1, flags=re.I | re.S)
-        s = re.sub(r'(<meta\s+property=["\']og:title["\']\s+content=["\'])[^"\']*(["\'])', rf"\1{tr_t}\2", s, count=1, flags=re.I)
-        s = re.sub(r'(<meta\s+name=["\']twitter:title["\']\s+content=["\'])[^"\']*(["\'])', rf"\1{tr_t}\2", s, count=1, flags=re.I)
+        s = re.sub(r"<title>.*?</title>", lambda _m: f"<title>{tr_t}</title>", s, count=1, flags=re.I | re.S)
+        s = re.sub(r'(<meta\s+property=["\']og:title["\']\s+content=["\'])[^"\']*(["\'])', lambda m: f"{m.group(1)}{tr_t}{m.group(2)}", s, count=1, flags=re.I)
+        s = re.sub(r'(<meta\s+name=["\']twitter:title["\']\s+content=["\'])[^"\']*(["\'])', lambda m: f"{m.group(1)}{tr_t}{m.group(2)}", s, count=1, flags=re.I)
     if d and d in tr_map:
         tr_d = html_lib.escape(tr_map[d], quote=True)
-        s = re.sub(r'(<meta\s+name=["\']description["\']\s+content=["\'])[^"\']*(["\'])', rf"\1{tr_d}\2", s, count=1, flags=re.I)
-        s = re.sub(r'(<meta\s+property=["\']og:description["\']\s+content=["\'])[^"\']*(["\'])', rf"\1{tr_d}\2", s, count=1, flags=re.I)
-        s = re.sub(r'(<meta\s+name=["\']twitter:description["\']\s+content=["\'])[^"\']*(["\'])', rf"\1{tr_d}\2", s, count=1, flags=re.I)
+        s = re.sub(r'(<meta\s+name=["\']description["\']\s+content=["\'])[^"\']*(["\'])', lambda m: f"{m.group(1)}{tr_d}{m.group(2)}", s, count=1, flags=re.I)
+        s = re.sub(r'(<meta\s+property=["\']og:description["\']\s+content=["\'])[^"\']*(["\'])', lambda m: f"{m.group(1)}{tr_d}{m.group(2)}", s, count=1, flags=re.I)
+        s = re.sub(r'(<meta\s+name=["\']twitter:description["\']\s+content=["\'])[^"\']*(["\'])', lambda m: f"{m.group(1)}{tr_d}{m.group(2)}", s, count=1, flags=re.I)
     if h1 and h1 in tr_map:
         tr_h = html_lib.escape(tr_map[h1], quote=False)
-        s = re.sub(r"(<h1[^>]*>)[^<]+(</h1>)", rf"\1{tr_h}\2", s, count=1, flags=re.I)
+        s = re.sub(r"(<h1[^>]*>)[^<]+(</h1>)", lambda m: f"{m.group(1)}{tr_h}{m.group(2)}", s, count=1, flags=re.I)
 
     s = re.sub(r'("@type":"(?:WebSite|WebPage|BlogPosting|Article)")(?![^}]*"inLanguage")', rf'\1,"inLanguage":"{lc}"', s, flags=re.I)
     return s
